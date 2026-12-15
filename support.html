@@ -2,37 +2,128 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support — CleanHeart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Help &amp; Support — CleanHeart</title>
+  <meta name="description" content="Get help with CleanHeart: Restore Purchases, Apple Screen Time Shield setup, syncing your web account, managing subscriptions, or deleting your account." />
+  <link rel="canonical" href="https://cleanheart.app/support.html" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root { --coral: #fd5d6a; --ink: #1a1a1a; --muted: #4b5563; --bg: #f6f5f9; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
-    .card { background: #fff; border-radius: 24px; padding: 36px 28px; border: 1px solid #e5e7eb; box-shadow: 0 5px 0 #dcd9e3; }
-    a { color: #d63849; font-weight: 600; text-decoration: none; }
-    h1 { margin: 8px 0 8px; font-size: 30px; }
-    h2 { font-size: 18px; margin-top: 24px; margin-bottom: 6px; }
-    p { color: var(--muted); font-size: 15px; }
+    :root {
+      --cream: #FAF9FA; --ink: #211C28; --ink-2: #4B4358; --muted: #6F6680;
+      --line: #E5E7EB; --card-border: #EFEFEF; --coral: #FD5D6A; --coral-dark: #C13A47;
+      --display: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--display);
+      background: linear-gradient(180deg, #9EDCFF 0%, #D9F2FF 190px, var(--cream) 360px, var(--cream) 100%);
+      color: var(--ink); line-height: 1.62; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 24px 18px 72px; }
+    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 900; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .nav { display: flex; gap: 14px; font-size: 0.88rem; font-weight: 700; }
+    .nav a { color: var(--ink-2); text-decoration: none; }
+
+    .hero-card {
+      background: #fff; border-radius: 28px; padding: 34px 30px; margin-bottom: 20px;
+      border: 1px solid var(--card-border); box-shadow: 0 7px 0 var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .hero-card h1 { font-size: clamp(1.8rem, 4vw, 2.35rem); font-weight: 900; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .hero-card p { color: var(--muted); font-size: 0.96rem; max-width: 48ch; }
+    .btn-coral {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      background: var(--coral); color: #fff; font-weight: 800; font-size: 0.95rem;
+      padding: 13px 20px; border-radius: 15px; box-shadow: 0 5px 0 var(--coral-dark);
+    }
+
+    .faq { display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: #fff; border-radius: 20px; border: 1px solid var(--card-border);
+      box-shadow: 0 4px 0 var(--line); overflow: hidden;
+    }
+    summary {
+      list-style: none; display: flex; align-items: center; gap: 12px;
+      padding: 18px 22px; font-weight: 700; font-size: 1.02rem; cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: ""; inline-size: 1.1em; block-size: 1.1em; flex-shrink: 0; background: var(--coral);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+    details[open] > summary::before { rotate: 0deg; }
+    details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+    details:not([open])::details-content { block-size: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before { transition: rotate 0.2s ease; }
+      details::details-content { transition: block-size 0.26s ease, content-visibility 0.26s ease, display 0.26s ease; transition-behavior: allow-discrete; }
+    }
+    .ans { padding: 0 22px 20px 50px; color: var(--ink-2); font-size: 0.94rem; }
+    .ans a { color: var(--coral-dark); font-weight: 700; text-decoration: none; }
+    .ans a:hover { text-decoration: underline; }
+    .foot { text-align: center; margin-top: 28px; font-size: 0.84rem; color: var(--muted); }
+    .foot a { color: var(--coral-dark); font-weight: 700; text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="card">
-      <a href="./index.html">&larr; Back to CleanHeart</a>
-      <h1>CleanHeart Support</h1>
-      <p>Need help with your account, subscription, Content Blocker, or reporting an issue? We reply to every message within 24 hours.</p>
+    <header class="top">
+      <a class="brand" href="./index.html"><img src="./assets/ui/icon.webp" alt="" width="32" height="32" /><span>CleanHeart</span></a>
+      <nav class="nav">
+        <a href="./account.html">Account</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </header>
 
-      <h2>Email Support</h2>
-      <p>Email us directly at <a href="mailto:cleanheartapp@gmail.com">cleanheartapp@gmail.com</a> (or submit a bug report inside the app via <strong>Profile &rarr; Feedback / Bug Report</strong>).</p>
+    <section class="hero-card">
+      <div>
+        <h1>CleanHeart Help Center</h1>
+        <p>Need help with Apple Screen Time, subscriptions, restoring Pro access, or your account? We reply to every message within 24 hours.</p>
+      </div>
+      <a class="btn-coral" href="mailto:cleanheartapp@gmail.com">Email Support &rarr;</a>
+    </section>
 
-      <h2>Manage or Cancel Subscription</h2>
-      <p><strong>iPhone / iPad:</strong> Open Settings &rarr; your name &rarr; Subscriptions &rarr; CleanHeart.<br />
-         <strong>Android:</strong> Open Google Play &rarr; Profile icon &rarr; Payments &amp; subscriptions &rarr; Subscriptions &rarr; CleanHeart.</p>
+    <main class="faq" aria-label="Troubleshooting guides">
+      <details open>
+        <summary>How do I manage or cancel my CleanHeart subscription?</summary>
+        <div class="ans"><strong>iPhone / iPad:</strong> Open <strong>Settings &rarr; Your Name &rarr; Subscriptions &rarr; CleanHeart</strong>.<br/><strong>Android:</strong> Open <strong>Google Play &rarr; Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions &rarr; CleanHeart</strong>. Cancel at least 24 hours before renewal to stop the next billing cycle.</div>
+      </details>
 
-      <h2>Delete Your Account</h2>
-      <p>Open CleanHeart &rarr; <strong>Profile &rarr; Delete Account</strong> to permanently erase your account and all cloud data immediately. You can also request deletion by emailing <a href="mailto:cleanheartapp@gmail.com">cleanheartapp@gmail.com</a>.</p>
-    </div>
+      <details>
+        <summary>I subscribed, but CleanHeart Pro looks locked after reinstalling</summary>
+        <div class="ans">Make sure you are signed into the same Apple ID on your iPhone, then open CleanHeart and tap <strong>Restore Purchases</strong> on the upgrade screen or inside <strong>Profile</strong>. If it still doesn&rsquo;t unlock, email <a href="mailto:cleanheartapp@gmail.com">cleanheartapp@gmail.com</a> and we&rsquo;ll fix it right away.</div>
+      </details>
+
+      <details>
+        <summary>How do I enable the On-Device Website Blocker (Apple Screen Time)?</summary>
+        <div class="ans">Open CleanHeart &rarr; <strong>Profile &rarr; Content Blocker</strong>, tap <strong>Enable Protection</strong>, and approve Apple&rsquo;s Screen Time permission prompt with Face ID / Passcode. Filtering runs 100% locally on your iPhone &mdash; CleanHeart never sees or logs any websites you visit.</div>
+      </details>
+
+      <details>
+        <summary>I created an account on cleanheart.app — how do I sign into the iPhone app?</summary>
+        <div class="ans">Download CleanHeart from the App Store, tap <strong>Already have an account? Sign in</strong>, and enter the exact email and password you created at <a href="./setup.html">cleanheart.app/setup</a> or <a href="./account.html">cleanheart.app/account</a>. Forgot your password? Reset it anytime on <a href="./account.html">cleanheart.app/account</a>.</div>
+      </details>
+
+      <details>
+        <summary>How do I permanently delete my CleanHeart account and cloud data?</summary>
+        <div class="ans">Open CleanHeart &rarr; <strong>Profile &rarr; Delete Account</strong>, or sign into <a href="./account.html#delete">cleanheart.app/account</a> and click <strong>Permanently Delete My Account</strong>. Remember to cancel any active Apple App Store subscription in iOS Settings first.</div>
+      </details>
+
+      <details>
+        <summary>How do I report a bug or abusive community post?</summary>
+        <div class="ans">Inside CleanHeart, tap the three dots on any community post to <strong>Report</strong> or <strong>Block</strong> immediately (reviewed within 24 hours). For bugs or feature ideas, go to <strong>Profile &rarr; Feedback / Bug Report</strong> or email <a href="mailto:cleanheartapp@gmail.com">cleanheartapp@gmail.com</a>.</div>
+      </details>
+    </main>
+
+    <p class="foot">&copy; 2026 CleanHeart &middot; <a href="./index.html">Home</a> &middot; <a href="./account.html">Account</a> &middot; <a href="mailto:cleanheartapp@gmail.com">cleanheartapp@gmail.com</a></p>
   </div>
 </body>
 </html>

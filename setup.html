@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>60-Second Heart Check &amp; Account Setup — CleanHeart</title>
+  <meta name="description" content="Take CleanHeart's private 60-second Heart Clarity Check, get your personalized 90-day freedom roadmap, and set up your account for iOS." />
+  <meta name="theme-color" content="#9EDCFF" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF9FA;
+      --ink: #211C28;
+      --ink-2: #4B4358;
+      --muted: #6F6680;
+      --line: #E5E7EB;
+      --card-border: #EFEFEF;
+      --coral: #FD5D6A;
+      --coral-dark: #C13A47;
+      --coral-soft: #FFF0F2;
+      --green: #16A34A;
+      --display: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --arabic: "Amiri Quran", Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--display);
+      background: linear-gradient(180deg, #9EDCFF 0%, #D9F2FF 240px, var(--cream) 440px, var(--cream) 100%);
+      min-height: 100svh;
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 12px; }
+
+    .wrap { max-width: 640px; margin: 0 auto; padding: 20px 18px 64px; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 900; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .back-link { font-size: 0.88rem; font-weight: 700; color: var(--ink-2); padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,0.72); }
+
+    .prog-row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .prog-back {
+      width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1px solid var(--card-border);
+      box-shadow: 0 3px 0 var(--line); display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+    }
+    .prog-back[hidden] { visibility: hidden; display: inline-flex; pointer-events: none; }
+    .prog-track { flex: 1; height: 10px; background: rgba(255,255,255,0.85); border-radius: 999px; overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); }
+    .prog-fill { height: 100%; width: 16%; background: linear-gradient(90deg, var(--coral), #FF838D); border-radius: 999px; transition: width 0.32s cubic-bezier(0.2, 1.1, 0.4, 1); }
+    .prog-step { font-size: 0.8rem; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 30px 26px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 7px 0 var(--line), 0 18px 40px rgba(33, 28, 40, 0.06);
+    }
+    .step[hidden] { display: none; }
+    .mascot-mini { width: 92px; height: 74px; margin: 0 auto 12px; }
+    .eyebrow {
+      display: inline-block; background: var(--coral-soft); color: var(--coral-dark);
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1, h2 {
+      font-size: clamp(1.55rem, 3.8vw, 2.05rem);
+      font-weight: 900; line-height: 1.08; letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+    .sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 22px; font-weight: 500; }
+
+    .opts { display: flex; flex-direction: column; gap: 11px; }
+    .opt {
+      width: 100%; text-align: left; display: flex; align-items: center; gap: 13px;
+      background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 15px 17px;
+      font-weight: 700; font-size: 0.98rem; color: var(--ink);
+      box-shadow: 0 4px 0 var(--line);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.12s ease;
+    }
+    .opt:hover { border-color: #FDA4AF; background: #FFF9FA; transform: translateY(-1px); }
+    .opt:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+    .opt.selected { border-color: var(--coral); background: var(--coral-soft); box-shadow: 0 4px 0 #F4B4BC; }
+    .opt-ic {
+      width: 36px; height: 36px; border-radius: 12px; background: #F3F4F6;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
+    }
+    .opt.selected .opt-ic { background: #fff; }
+    .opt small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--muted); margin-top: 1px; }
+
+    .empathy-box {
+      margin-top: 16px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 16px;
+      padding: 13px 15px; font-size: 0.86rem; color: #166534; font-weight: 600;
+    }
+
+    .btn-coral {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      background: var(--coral); color: #fff; font-weight: 800; font-size: 1rem;
+      padding: 15px 22px; border-radius: 16px; margin-top: 18px;
+      box-shadow: 0 5px 0 var(--coral-dark);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-coral:hover { filter: brightness(1.03); }
+    .btn-coral:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--coral-dark); }
+    .btn-coral:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Hold-to-Commit Niyyah Ring */
+    .pledge-box { text-align: center; padding: 8px 0 4px; }
+    .pledge-ar { font-family: var(--arabic); font-size: 1.7rem; line-height: 1.8; color: var(--ink); margin-bottom: 4px; }
+    .pledge-en { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-bottom: 22px; }
+    .hold-wrap { position: relative; width: 168px; height: 168px; margin: 0 auto 14px; }
+    .hold-svg { position: absolute; inset: 0; transform: rotate(-90deg); pointer-events: none; }
+    .hold-btn {
+      position: absolute; inset: 14px; border-radius: 50%;
+      background: linear-gradient(180deg, #FF6D7A 0%, var(--coral) 100%);
+      color: #fff; font-weight: 900; font-size: 0.96rem; line-height: 1.2;
+      box-shadow: 0 7px 0 var(--coral-dark), 0 18px 34px rgba(253, 93, 106, 0.34);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      user-select: none; -webkit-user-select: none; touch-action: none;
+      transition: transform 0.15s ease;
+    }
+    .hold-btn.holding { transform: scale(0.95); }
+    .hold-btn.done { background: var(--green); box-shadow: 0 6px 0 #15803D; }
+
+    /* Personalized Plan + Real Account Setup */
+    .plan-hero {
+      background: linear-gradient(180deg, #FFF5F6 0%, #FFFFFF 100%);
+      border: 2px solid #FFD1D6; border-radius: 22px; padding: 20px; margin-bottom: 20px;
+    }
+    .plan-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .pmet { background: #fff; border: 1px solid var(--card-border); border-radius: 16px; padding: 12px 14px; box-shadow: 0 3px 0 var(--line); }
+    .pmet span { display: block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .pmet strong { display: block; font-size: 1.15rem; font-weight: 900; color: var(--ink); margin-top: 2px; }
+    .pmet strong.coral { color: var(--coral-dark); }
+
+    .plan-recs { display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; }
+    .prec {
+      display: flex; align-items: flex-start; gap: 10px; background: #FAF9FA;
+      border: 1px solid var(--card-border); border-radius: 15px; padding: 12px 14px; font-size: 0.88rem; color: var(--ink-2);
+    }
+    .prec b { color: var(--ink); }
+
+    .form-box { border-top: 1px solid var(--line); padding-top: 20px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .field input {
+      width: 100%; font-family: inherit; font-size: 0.98rem; padding: 13px 15px;
+      border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink);
+      transition: border-color 0.15s ease;
+    }
+    .field input:focus { outline: none; border-color: var(--coral); }
+    .status-msg {
+      margin-top: 12px; padding: 12px 14px; border-radius: 14px; font-size: 0.88rem; font-weight: 600; display: none;
+    }
+    .status-msg.err { display: block; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; }
+    .status-msg.ok { display: block; background: #ECFDF5; border: 1px solid #BBF7D0; color: #166534; }
+
+    .privacy-foot {
+      text-align: center; margin-top: 18px; font-size: 0.8rem; color: var(--muted); font-weight: 500;
+    }
+    .privacy-foot a { color: var(--coral-dark); font-weight: 700; }
+
+    @media (max-width: 520px) {
+      .card { padding: 24px 18px; border-radius: 24px; }
+      .plan-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./index.html">
+        <img src="./assets/ui/icon.webp" alt="" width="32" height="32" />
+        <span>CleanHeart</span>
+      </a>
+      <a class="back-link" href="./account.html">Already have an account? Sign in</a>
+    </header>
+
+    <div class="prog-row" aria-label="Setup progress">
+      <button type="button" class="prog-back" id="prevBtn" aria-label="Previous step" hidden>&larr;</button>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <span class="prog-step" id="progText">1 / 6</span>
+    </div>
+
+    <main class="card">
+      <!-- STEP 1: Primary Goal -->
+      <section class="step" data-step="1">
+        <img class="mascot-mini" src="./assets/mascots/mascot-waving.svg" alt="" width="92" height="74" />
+        <span class="eyebrow">100% Private &middot; 60 Seconds</span>
+        <h1>What brings your heart here today?</h1>
+        <p class="sub">Your answers stay private and shape your 90-day shield and morning Qur&rsquo;an plan.</p>
+        <div class="opts">
+          <button type="button" class="opt" data-key="goal" data-val="Break free from explicit content"><span class="opt-ic">🛡️</span><span>Break free from explicit content<small>Replace secret cycles with a real system</small></span></button>
+          <button type="button" class="opt" data-key="goal" data-val="Stop late-night doomscrolling &amp; triggers"><span class="opt-ic">🌙</span><span>Stop late-night scrolling &amp; triggers<small>Guard my gaze and protect my sleep</small></span></button>
+          <button type="button" class="opt" data-key="goal" data-val="Restore peace in Salah &amp; Qur'an"><span class="opt-ic">📖</span><span>Restore peace in Salah &amp; Qur&rsquo;an<small>Remove the guilt that drains my worship</small></span></button>
+          <button type="button" class="opt" data-key="goal" data-val="Build discipline for my family &amp; future"><span class="opt-ic">🌿</span><span>Build discipline for my family &amp; future<small>Walk with dignity, clarity, and focus</small></span></button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Biggest Trigger Window -->
+      <section class="step" data-step="2" hidden>
+        <span class="eyebrow">Trigger Mapping</span>
+        <h2>When do urges hit you the hardest?</h2>
+        <p class="sub">Knowing your danger window lets CleanHeart deploy your Shield and SOS before willpower drops.</p>
+        <div class="opts">
+          <button type="button" class="opt" data-key="trigger" data-val="Late at night alone with my phone"><span class="opt-ic">🛌</span><span>Late at night alone with my phone<small>11 PM &ndash; 3 AM when everyone else is asleep</small></span></button>
+          <button type="button" class="opt" data-key="trigger" data-val="Stress, exhaustion, or emotional pressure"><span class="opt-ic">⚡</span><span>Stress, exams, or emotional pressure<small>Looking for quick numbness after a hard day</small></span></button>
+          <button type="button" class="opt" data-key="trigger" data-val="Boredom &amp; social feed rabbit holes"><span class="opt-ic">📱</span><span>Boredom &amp; social feed rabbit holes<small>One innocent scroll turns into a trigger</small></span></button>
+          <button type="button" class="opt" data-key="trigger" data-val="Quiet mornings or empty afternoons"><span class="opt-ic">☀️</span><span>Quiet mornings or empty afternoons<small>Unstructured time alone at home</small></span></button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Past Attempts -->
+      <section class="step" data-step="3" hidden>
+        <span class="eyebrow">No Judgment Here</span>
+        <h2>How many times have you tried to quit on your own?</h2>
+        <p class="sub">Be honest with yourself &mdash; this is between you and Allah.</p>
+        <div class="opts">
+          <button type="button" class="opt" data-key="attempts" data-val="First serious time"><span class="opt-ic">🌱</span><span>This is my first serious time</span></button>
+          <button type="button" class="opt" data-key="attempts" data-val="2 to 5 times"><span class="opt-ic">🔁</span><span>2 to 5 times</span></button>
+          <button type="button" class="opt" data-key="attempts" data-val="More than 5 times"><span class="opt-ic">⛰️</span><span>More than 5 times</span></button>
+          <button type="button" class="opt" data-key="attempts" data-val="I lost count"><span class="opt-ic">💔</span><span>Honestly, I&rsquo;ve lost count</span></button>
+        </div>
+        <div class="empathy-box">Remember: early exposure and dopamine escalation are biological, not a sign that you are hopeless. You don&rsquo;t need more shame &mdash; you need a real shield.</div>
+      </section>
+
+      <!-- STEP 4: Multi-select Priorities -->
+      <section class="step" data-step="4" hidden>
+        <span class="eyebrow">Your Renewal</span>
+        <h2>What do you want back first?</h2>
+        <p class="sub">Pick everything that matters most to you right now.</p>
+        <div class="opts" id="multiOpts">
+          <button type="button" class="opt multi" data-val="Calm &amp; presence in Salah"><span class="opt-ic">🕌</span><span>Calm &amp; presence in Salah</span></button>
+          <button type="button" class="opt multi" data-val="Sharp mental focus &amp; energy"><span class="opt-ic">🧠</span><span>Sharp mental focus &amp; energy</span></button>
+          <button type="button" class="opt multi" data-val="Freedom from hidden guilt"><span class="opt-ic">🕊️</span><span>Freedom from hidden guilt</span></button>
+          <button type="button" class="opt multi" data-val="Self-respect &amp; confidence"><span class="opt-ic">💪</span><span>Self-respect &amp; confidence</span></button>
+          <button type="button" class="opt multi" data-val="Daily connection with Qur'an"><span class="opt-ic">📖</span><span>Daily connection with the Qur&rsquo;an</span></button>
+        </div>
+        <button type="button" class="btn-coral" id="multiNextBtn">Continue &rarr;</button>
+      </section>
+
+      <!-- STEP 5: Press-and-Hold Niyyah Pledge -->
+      <section class="step" data-step="5" hidden>
+        <div class="pledge-box">
+          <span class="eyebrow">Sincere Niyyah (Intention)</span>
+          <h2>Seal your Day 1 commitment</h2>
+          <p class="sub">Press and hold the heart below for 1.5 seconds to begin your guarded 90-day journey before Allah.</p>
+          <div class="pledge-ar" lang="ar" dir="rtl">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+          <div class="pledge-en">&ldquo;Indeed, with hardship [will be] ease.&rdquo; &mdash; Surah Ash-Sharh 94:6</div>
+
+          <div class="hold-wrap">
+            <svg class="hold-svg" width="168" height="168" viewBox="0 0 168 168" aria-hidden="true">
+              <circle cx="84" cy="84" r="76" fill="none" stroke="#EFEFEF" stroke-width="10"/>
+              <circle id="holdRing" cx="84" cy="84" r="76" fill="none" stroke="#FD5D6A" stroke-width="10" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="477.5"/>
+            </svg>
+            <button type="button" class="hold-btn" id="holdBtn" aria-label="Press and hold to commit your Day 1 intention">
+              <span style="font-size:1.5rem;">❤️</span>
+              <span id="holdLabel">Hold to<br/>Commit</span>
+            </button>
+          </div>
+          <button type="button" id="holdFallbackBtn" style="font-size:0.82rem;color:var(--muted);font-weight:700;text-decoration:underline;">Or click here with keyboard to commit</button>
+        </div>
+      </section>
+
+      <!-- STEP 6: Personalized 90-Day Plan + Real Supabase Account Setup -->
+      <section class="step" data-step="6" hidden>
+        <div class="plan-hero">
+          <span class="eyebrow" style="margin-bottom:8px;">✓ Your Personal CleanHeart Plan</span>
+          <h2>You&rsquo;re ready for Day 1, Bismillah.</h2>
+          <p style="font-size:0.92rem;color:var(--ink-2);">Based on your answers, here is your tailored shield and projected 90-day <strong>Unburdened</strong> milestone date.</p>
+          <div class="plan-metrics">
+            <div class="pmet">
+              <span>90-Day Unburdened Date</span>
+              <strong class="coral" id="resTargetDate">—</strong>
+            </div>
+            <div class="pmet">
+              <span>Primary Shield Focus</span>
+              <strong id="resTriggerShort">Night Guard</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="plan-recs" id="resRecs"></div>
+
+        <div class="form-box">
+          <h3 style="font-size:1.25rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:4px;">Save your plan &amp; create your CleanHeart account</h3>
+          <p style="font-size:0.88rem;color:var(--muted);margin-bottom:16px;">Use this exact email &amp; password inside the CleanHeart iPhone app so your streak and profile sync immediately.</p>
+
+          <form id="setupAccountForm" novalidate>
+            <div class="field">
+              <label for="firstName">First name <span style="font-weight:500;color:var(--muted);">(optional — never shown in community)</span></label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="e.g. Bilal" />
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="password">Create password <span style="font-weight:500;color:var(--muted);">(min 6 characters)</span></label>
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn-coral" id="createAccBtn">Create Account &amp; Continue to iOS App &rarr;</button>
+            <div class="status-msg" id="setupStatus" role="status" aria-live="polite"></div>
+          </form>
+
+          <div id="postCreateActions" hidden style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+            <a class="btn-coral" href="https://apps.apple.com/app/id6799870323" target="_blank" rel="noopener noreferrer" style="margin-top:0;">Download CleanHeart on the App Store &rarr;</a>
+            <a href="./account.html" style="text-align:center;font-size:0.9rem;font-weight:700;color:var(--ink-2);padding:8px;">Open my Web Account Dashboard &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p class="privacy-foot">
+      100% private &middot; Zero ad pixels &middot; <a href="./privacy.html">Privacy Policy</a> &middot; <a href="./terms.html">Terms</a>
+    </p>
+  </div>
+
+  <script type="module">
+    import { signUpWithEmail } from './assets/supabase-lite.js';
+
+    const state = {
+      step: 1,
+      goal: 'Break free from explicit content',
+      trigger: 'Late at night alone with my phone',
+      attempts: '2 to 5 times',
+      priorities: ['Calm & presence in Salah', 'Freedom from hidden guilt'],
+    };
+
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const prevBtn = document.getElementById('prevBtn');
+    const progFill = document.getElementById('progFill');
+    const progText = document.getElementById('progText');
+
+    function showStep(n) {
+      state.step = n;
+      steps.forEach((s) => { s.hidden = Number(s.dataset.step) !== n; });
+      prevBtn.hidden = n <= 1;
+      progFill.style.width = `${Math.round((n / 6) * 100)}%`;
+      progText.textContent = `${n} / 6`;
+      if (n === 6) populatePlan();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (state.step > 1) showStep(state.step - 1);
+    });
+
+    // Single-select steps 1..3
+    document.querySelectorAll('.opt:not(.multi)').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        state[key] = btn.dataset.val;
+        btn.parentElement.querySelectorAll('.opt').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        setTimeout(() => showStep(state.step + 1), 180);
+      });
+    });
+
+    // Multi-select step 4
+    document.querySelectorAll('.opt.multi').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('selected');
+        const picked = Array.from(document.querySelectorAll('.opt.multi.selected')).map((b) => b.dataset.val);
+        state.priorities = picked.length ? picked : ['Calm & presence in Salah', 'Freedom from hidden guilt'];
+      });
+    });
+    document.getElementById('multiNextBtn').addEventListener('click', () => showStep(5));
+
+    // Step 5: Press-and-Hold Commitment Ring
+    const holdBtn = document.getElementById('holdBtn');
+    const holdRing = document.getElementById('holdRing');
+    const holdLabel = document.getElementById('holdLabel');
+    const CIRC = 477.5;
+    let holdStart = 0;
+    let holdRaf = 0;
+    let committed = false;
+
+    function finishHold() {
+      if (committed) return;
+      committed = true;
+      cancelAnimationFrame(holdRaf);
+      holdRing.style.strokeDashoffset = '0';
+      holdBtn.classList.remove('holding');
+      holdBtn.classList.add('done');
+      holdLabel.innerHTML = 'Bismillah!<br/>Committed';
+      setTimeout(() => showStep(6), 480);
+    }
+
+    function stepHold(ts) {
+      if (!holdStart) holdStart = ts;
+      const elapsed = ts - holdStart;
+      const pct = Math.min(1, elapsed / 1400);
+      holdRing.style.strokeDashoffset = String(CIRC * (1 - pct));
+      if (pct >= 1) {
+        finishHold();
+      } else {
+        holdRaf = requestAnimationFrame(stepHold);
+      }
+    }
+
+    function startHold(e) {
+      if (committed) return;
+      e.preventDefault();
+      holdStart = 0;
+      holdBtn.classList.add('holding');
+      holdRaf = requestAnimationFrame(stepHold);
+    }
+    function stopHold() {
+      if (committed) return;
+      cancelAnimationFrame(holdRaf);
+      holdBtn.classList.remove('holding');
+      holdRing.style.strokeDashoffset = String(CIRC);
+    }
+
+    holdBtn.addEventListener('pointerdown', startHold);
+    window.addEventListener('pointerup', stopHold);
+    window.addEventListener('pointercancel', stopHold);
+    document.getElementById('holdFallbackBtn').addEventListener('click', finishHold);
+
+    // Step 6: Populate personalized 90-day plan
+    function populatePlan() {
+      const target = new Date(Date.now() + 90 * 86400000);
+      const formatted = target.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      document.getElementById('resTargetDate').textContent = formatted;
+
+      const trigMap = {
+        'Late at night alone with my phone': { short: '2 AM Shield + SOS', tip: 'Enable Apple Screen Time Blocker with Face ID and keep 1-Tap SOS pinned on your home screen widget for late-night waves.' },
+        'Stress, exhaustion, or emotional pressure': { short: 'SOS + Heart AI', tip: 'Use the 60-second Physiological Sigh and message Heart AI immediately when work or exam stress spikes.' },
+        'Boredom & social feed rabbit holes': { short: 'Web Shield + Qur’an', tip: 'Lock down explicit domains on-device and replace idle scrolling with a 2-minute morning Qur’an reflection.' },
+        'Quiet mornings or empty afternoons': { short: 'Morning Anchor', tip: 'Win the first 10 minutes after Fajr with Daily Check-in and Today’s Qur’an before urges get a foothold.' },
+      };
+      const tInfo = trigMap[state.trigger] || trigMap['Late at night alone with my phone'];
+      document.getElementById('resTriggerShort').textContent = tInfo.short;
+
+      const recsEl = document.getElementById('resRecs');
+      recsEl.innerHTML = `
+        <div class="prec"><span>🛡️</span><div><b>Your Shield Protocol:</b> ${tInfo.tip}</div></div>
+        <div class="prec"><span>🎯</span><div><b>Your Priority Focus:</b> ${state.priorities.slice(0, 3).join(' · ')}.</div></div>
+        <div class="prec"><span>🌅</span><div><b>Your 90-Day Milestones:</b> Day 1 <em>First Dawn</em> &rarr; Day 7 <em>Rooted</em> &rarr; Day 30 <em>Breakthrough</em> &rarr; Day 90 <em>Unburdened</em>.</div></div>
+      `;
+    }
+
+    // Real Supabase Account Setup Submit
+    const form = document.getElementById('setupAccountForm');
+    const statusEl = document.getElementById('setupStatus');
+    const createBtn = document.getElementById('createAccBtn');
+    const postActions = document.getElementById('postCreateActions');
+
+    function setStatus(type, msg) {
+      statusEl.className = `status-msg ${type}`;
+      statusEl.textContent = msg;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const firstName = document.getElementById('firstName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setStatus('err', 'Please enter a valid email address.');
+        return;
+      }
+      if (password.length < 6) {
+        setStatus('err', 'Password must be at least 6 characters.');
+        return;
+      }
+
+      createBtn.disabled = true;
+      createBtn.textContent = 'Creating your private account...';
+      statusEl.className = 'status-msg';
+
+      const res = await signUpWithEmail({ email, password, firstName, source: 'web_setup_quiz' });
+      createBtn.disabled = false;
+
+      if (!res.ok) {
+        createBtn.textContent = 'Create Account & Continue to iOS App →';
+        setStatus('err', res.error || 'Could not create account right now. Please try again.');
+        return;
+      }
+
+      createBtn.hidden = true;
+      postActions.hidden = false;
+      if (res.needsConfirmation) {
+        setStatus('ok', 'Account created! Check your inbox to confirm your email, then download CleanHeart on iOS and sign in.');
+      } else if (res.existing) {
+        setStatus('ok', 'Welcome back! Signed into your existing CleanHeart account. Open the iPhone app anytime to continue your streak.');
+      } else {
+        setStatus('ok', 'Alhamdulillah — your CleanHeart account is live! Download the iPhone app below and sign in with this exact email.');
+      }
+    });
+  </script>
+</body>
+</html>

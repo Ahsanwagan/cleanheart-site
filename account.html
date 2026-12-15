@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sign In &amp; Account — CleanHeart</title>
+  <meta name="description" content="Sign in to your CleanHeart account, create a new account, reset your password, manage your subscription, or permanently delete your account." />
+  <meta name="theme-color" content="#9EDCFF" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF9FA;
+      --ink: #211C28;
+      --ink-2: #4B4358;
+      --muted: #6F6680;
+      --line: #E5E7EB;
+      --card-border: #EFEFEF;
+      --coral: #FD5D6A;
+      --coral-dark: #C13A47;
+      --coral-soft: #FFF0F2;
+      --green: #16A34A;
+      --display: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--display);
+      background: linear-gradient(180deg, #9EDCFF 0%, #D9F2FF 230px, var(--cream) 420px, var(--cream) 100%);
+      min-height: 100svh;
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 12px; }
+
+    .wrap { max-width: 560px; margin: 0 auto; padding: 22px 18px 64px; }
+    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 900; font-size: 1.18rem; letter-spacing: -0.02em; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; }
+    .pill-nav { font-size: 0.86rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.84); box-shadow: 0 2px 0 rgba(33,28,40,0.08); }
+
+    .card {
+      background: #fff; border-radius: 28px; padding: 30px 26px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 7px 0 var(--line), 0 18px 40px rgba(33,28,40,0.06);
+    }
+    .mascot { width: 92px; height: 74px; margin: 0 auto 10px; }
+    h1 { font-size: 1.8rem; font-weight: 900; letter-spacing: -0.025em; text-align: center; margin-bottom: 6px; }
+    .sub { text-align: center; color: var(--muted); font-size: 0.94rem; margin-bottom: 22px; }
+
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #F3F4F6; padding: 5px; border-radius: 16px; margin-bottom: 22px;
+    }
+    .tab {
+      font-size: 0.84rem; font-weight: 800; color: var(--muted); padding: 9px 8px; border-radius: 12px;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .tab.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; }
+    .field input {
+      width: 100%; font-family: inherit; font-size: 0.98rem; padding: 13px 15px;
+      border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink);
+    }
+    .field input:focus { outline: none; border-color: var(--coral); }
+
+    .btn-coral {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      background: var(--coral); color: #fff; font-weight: 800; font-size: 0.98rem;
+      padding: 14px 20px; border-radius: 16px; margin-top: 6px;
+      box-shadow: 0 5px 0 var(--coral-dark);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-coral:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--coral-dark); }
+    .btn-coral:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-soft {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      background: #F3F4F6; color: var(--ink); font-weight: 700; font-size: 0.94rem;
+      padding: 13px 18px; border-radius: 14px; box-shadow: 0 3px 0 #D1D5DB;
+    }
+    .btn-danger {
+      display: inline-flex; align-items: center; justify-content: center; width: 100%;
+      background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; font-weight: 800; font-size: 0.92rem;
+      padding: 13px 18px; border-radius: 14px;
+    }
+    .btn-danger:hover { background: #FEE2E2; }
+
+    .msg { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 0.88rem; font-weight: 600; display: none; }
+    .msg.err { display: block; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; }
+    .msg.ok { display: block; background: #ECFDF5; border: 1px solid #BBF7D0; color: #166534; }
+
+    /* Authenticated Dashboard */
+    .dash-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 22px; }
+    .dstat { background: #FAF9FA; border: 1px solid var(--card-border); border-radius: 18px; padding: 14px; }
+    .dstat span { display: block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .dstat strong { display: block; font-size: 1.12rem; font-weight: 900; margin-top: 2px; word-break: break-word; }
+
+    .dash-box {
+      background: #FAF9FA; border: 1px solid var(--card-border); border-radius: 18px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .dash-box h2 { font-size: 1rem; font-weight: 800; margin-bottom: 5px; }
+    .dash-box p { font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+    .danger-zone { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+    dialog#delete-dialog {
+      border: 0; border-radius: 26px; padding: 26px 24px; margin: auto;
+      width: min(420px, calc(100vw - 28px)); background: #fff;
+      box-shadow: 0 24px 70px rgba(15,23,42,0.34);
+    }
+    dialog#delete-dialog::backdrop { background: rgba(15,23,42,0.55); backdrop-filter: blur(5px); }
+    .dlg-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+
+    .foot { text-align: center; margin-top: 20px; font-size: 0.82rem; color: var(--muted); }
+    .foot a { color: var(--coral-dark); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./index.html">
+        <img src="./assets/ui/icon.webp" alt="" width="34" height="34" />
+        <span>CleanHeart</span>
+      </a>
+      <a class="pill-nav" href="./setup.html">60s Heart Check &rarr;</a>
+    </header>
+
+    <main class="card">
+      <!-- AUTH VIEW -->
+      <section id="authView">
+        <img class="mascot" src="./assets/mascots/mascot-clipboard.svg" alt="" width="92" height="74" />
+        <h1 id="authHeading">Sign in to CleanHeart</h1>
+        <p class="sub" id="authSub">Use the email &amp; password linked to your CleanHeart iPhone app, or create a new account.</p>
+
+        <div class="tabs" role="tablist" aria-label="Account mode">
+          <button type="button" class="tab active" data-mode="signin">Sign In</button>
+          <button type="button" class="tab" data-mode="signup">Create Account</button>
+          <button type="button" class="tab" data-mode="reset">Reset Password</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="signinForm" data-panel="signin" novalidate>
+          <div class="field">
+            <label for="siEmail">Email address</label>
+            <input id="siEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="siPass">Password</label>
+            <input id="siPass" type="password" autocomplete="current-password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn-coral" id="siBtn">Sign In &rarr;</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" data-panel="signup" hidden novalidate>
+          <div class="field">
+            <label for="suName">First name <span style="font-weight:500;color:var(--muted);">(optional)</span></label>
+            <input id="suName" type="text" autocomplete="given-name" placeholder="e.g. Omar" />
+          </div>
+          <div class="field">
+            <label for="suEmail">Email address</label>
+            <input id="suEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="suPass">Password <span style="font-weight:500;color:var(--muted);">(min 6 chars)</span></label>
+            <input id="suPass" type="password" autocomplete="new-password" minlength="6" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn-coral" id="suBtn">Create Account &rarr;</button>
+        </form>
+
+        <!-- Password Reset Form -->
+        <form id="resetForm" data-panel="reset" hidden novalidate>
+          <div class="field">
+            <label for="rsEmail">Account email address</label>
+            <input id="rsEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <button type="submit" class="btn-coral" id="rsBtn">Send Password Reset Link &rarr;</button>
+        </form>
+
+        <!-- Recovery Token Set New Password Form (shown when arriving from email link) -->
+        <form id="recoveryForm" hidden novalidate>
+          <div class="field">
+            <label for="recPass">New password <span style="font-weight:500;color:var(--muted);">(min 6 chars)</span></label>
+            <input id="recPass" type="password" autocomplete="new-password" minlength="6" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn-coral" id="recBtn">Save New Password &rarr;</button>
+        </form>
+
+        <div class="msg" id="authMsg" role="status" aria-live="polite"></div>
+
+        <p style="text-align:center;font-size:0.82rem;color:var(--muted);margin-top:18px;">
+          Signed up with <strong>Sign in with Apple</strong> or <strong>Google</strong> in the app? Manage your profile or delete your account directly inside CleanHeart &rarr; <strong>Profile</strong>.
+        </p>
+      </section>
+
+      <!-- DASHBOARD VIEW (Signed In) -->
+      <section id="dashView" hidden>
+        <img class="mascot" src="./assets/mascots/mascot-waving.svg" alt="" width="92" height="74" />
+        <h1>Welcome back</h1>
+        <p class="sub" id="dashEmail">Signed in</p>
+
+        <div class="dash-stats">
+          <div class="dstat">
+            <span>Anonymous Handle</span>
+            <strong id="dashHandle">Auto-assigned in app</strong>
+          </div>
+          <div class="dstat">
+            <span>Unlocked Worlds</span>
+            <strong id="dashWorlds">0 / 14</strong>
+          </div>
+        </div>
+
+        <div class="dash-box">
+          <h2>Open CleanHeart on iPhone</h2>
+          <p>Sign into CleanHeart on iOS with this exact email to sync your streak, check-ins, and unlocked milestone worlds.</p>
+          <a class="btn-coral" style="margin-top:12px;" href="https://apps.apple.com/app/id6799870323" target="_blank" rel="noopener noreferrer">Download / Open iOS App &rarr;</a>
+        </div>
+
+        <div class="dash-box">
+          <h2>Manage or Cancel Subscription</h2>
+          <p>All CleanHeart Pro subscriptions are billed discreetly through Apple. To view, switch, or cancel a plan, open <strong>iOS Settings &rarr; Your Name &rarr; Subscriptions &rarr; CleanHeart</strong>.</p>
+        </div>
+
+        <button type="button" class="btn-soft" id="signOutBtn">Sign Out</button>
+
+        <div class="danger-zone" id="delete">
+          <h2 style="font-size:1rem;font-weight:800;color:#B91C1C;margin-bottom:6px;">Permanent Account Deletion</h2>
+          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">Immediately erases your profile, reflections, Heart AI conversations, milestones, and cloud account. Remember to cancel any active App Store subscription in iOS Settings first.</p>
+          <button type="button" class="btn-danger" commandfor="delete-dialog" command="show-modal" data-open-del>Permanently Delete My Account</button>
+        </div>
+
+        <div class="msg" id="dashMsg" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <p class="foot">
+      <a href="./index.html">&larr; Back to CleanHeart</a> &middot; <a href="./privacy.html">Privacy</a> &middot; <a href="./support.html">Support</a>
+    </p>
+  </div>
+
+  <!-- Accessible Native Confirmation Dialog (Modern Web Guidance) -->
+  <dialog id="delete-dialog" aria-labelledby="delDlgTitle">
+    <h2 id="delDlgTitle" style="font-size:1.3rem;font-weight:900;margin-bottom:8px;">Delete your account permanently?</h2>
+    <p style="font-size:0.9rem;color:var(--muted);line-height:1.55;">This immediately wipes your CleanHeart profile, milestones, reflections, and login. This action cannot be undone, and does not automatically cancel an active Apple subscription.</p>
+    <div class="dlg-actions">
+      <button type="button" class="btn-soft" commandfor="delete-dialog" command="close" data-close-del>Cancel</button>
+      <button type="button" class="btn-danger" id="confirmDeleteBtn">Yes, Delete</button>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import {
+      getActiveSession,
+      signInWithEmail,
+      signUpWithEmail,
+      sendPasswordReset,
+      updatePasswordWithRecoveryToken,
+      fetchUserSummary,
+      signOutWeb,
+      deleteAccountPermanently,
+    } from './assets/supabase-lite.js';
+
+    const authView = document.getElementById('authView');
+    const dashView = document.getElementById('dashView');
+    const authMsg = document.getElementById('authMsg');
+    const dashMsg = document.getElementById('dashMsg');
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const panels = Array.from(document.querySelectorAll('[data-panel]'));
+    const recoveryForm = document.getElementById('recoveryForm');
+    const delDialog = document.getElementById('delete-dialog');
+
+    // Fallback when native commandfor is unsupported
+    if (!('commandForElement' in HTMLButtonElement.prototype) && delDialog) {
+      document.querySelectorAll('[data-open-del]').forEach((b) => b.addEventListener('click', () => delDialog.showModal()));
+      document.querySelectorAll('[data-close-del]').forEach((b) => b.addEventListener('click', () => delDialog.close()));
+    }
+
+    function setMsg(el, type, text) {
+      el.className = type ? `msg ${type}` : 'msg';
+      el.textContent = text || '';
+    }
+
+    function switchMode(mode) {
+      recoveryForm.hidden = true;
+      tabs.forEach((t) => t.classList.toggle('active', t.dataset.mode === mode));
+      panels.forEach((p) => { p.hidden = p.dataset.panel !== mode; });
+      setMsg(authMsg, '', '');
+      const titles = {
+        signin: ['Sign in to CleanHeart', 'Use the email & password linked to your CleanHeart iPhone app.'],
+        signup: ['Create your CleanHeart account', 'Sync your recovery journey across cleanheart.app and iOS.'],
+        reset: ['Reset your password', 'Enter your account email and we will send a secure reset link.'],
+      };
+      document.getElementById('authHeading').textContent = titles[mode][0];
+      document.getElementById('authSub').textContent = titles[mode][1];
+    }
+
+    tabs.forEach((t) => t.addEventListener('click', () => switchMode(t.dataset.mode)));
+
+    async function renderDashboard(session) {
+      authView.hidden = true;
+      dashView.hidden = false;
+      document.getElementById('dashEmail').textContent = session.user?.email || 'Signed in';
+      const summary = await fetchUserSummary(session);
+      if (summary) {
+        document.getElementById('dashHandle').textContent = summary.handle || 'Assigned on first community visit';
+        document.getElementById('dashWorlds').textContent = `${summary.milestones.length} / 14`;
+      }
+    }
+
+    // Check URL hash for Supabase password recovery token
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const recoveryToken = hashParams.get('type') === 'recovery' ? hashParams.get('access_token') : null;
+
+    if (recoveryToken) {
+      panels.forEach((p) => { p.hidden = true; });
+      recoveryForm.hidden = false;
+      document.getElementById('authHeading').textContent = 'Choose a new password';
+      document.getElementById('authSub').textContent = 'Enter a new password for your CleanHeart account.';
+    } else {
+      getActiveSession().then((session) => {
+        if (session) renderDashboard(session);
+      });
+    }
+
+    // Sign In
+    document.getElementById('signinForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('siBtn');
+      const email = document.getElementById('siEmail').value.trim();
+      const pass = document.getElementById('siPass').value;
+      if (!email || !pass) return setMsg(authMsg, 'err', 'Please enter both your email and password.');
+      btn.disabled = true; btn.textContent = 'Signing in...';
+      const res = await signInWithEmail(email, pass);
+      btn.disabled = false; btn.textContent = 'Sign In →';
+      if (!res.ok) return setMsg(authMsg, 'err', res.error || 'Invalid email or password.');
+      renderDashboard(res.session);
+    });
+
+    // Sign Up
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('suBtn');
+      const firstName = document.getElementById('suName').value.trim();
+      const email = document.getElementById('suEmail').value.trim();
+      const pass = document.getElementById('suPass').value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setMsg(authMsg, 'err', 'Please enter a valid email address.');
+      if (pass.length < 6) return setMsg(authMsg, 'err', 'Password must be at least 6 characters.');
+      btn.disabled = true; btn.textContent = 'Creating account...';
+      const res = await signUpWithEmail({ email, password: pass, firstName, source: 'web_account_page' });
+      btn.disabled = false; btn.textContent = 'Create Account →';
+      if (!res.ok) return setMsg(authMsg, 'err', res.error || 'Unable to create account.');
+      if (res.session) {
+        renderDashboard(res.session);
+      } else {
+        setMsg(authMsg, 'ok', 'Account created! Please check your email inbox to confirm your address, then sign in.');
+      }
+    });
+
+    // Reset Password
+    document.getElementById('resetForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('rsBtn');
+      const email = document.getElementById('rsEmail').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setMsg(authMsg, 'err', 'Please enter a valid email address.');
+      btn.disabled = true; btn.textContent = 'Sending link...';
+      const res = await sendPasswordReset(email);
+      btn.disabled = false; btn.textContent = 'Send Password Reset Link →';
+      if (!res.ok) return setMsg(authMsg, 'err', res.error || 'Could not send reset email.');
+      setMsg(authMsg, 'ok', 'Reset link sent! Check your inbox (and spam folder) to set a new password.');
+    });
+
+    // Save New Password from Recovery Link
+    recoveryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('recBtn');
+      const newPass = document.getElementById('recPass').value;
+      if (newPass.length < 6) return setMsg(authMsg, 'err', 'Password must be at least 6 characters.');
+      btn.disabled = true; btn.textContent = 'Saving...';
+      const res = await updatePasswordWithRecoveryToken(recoveryToken, newPass);
+      btn.disabled = false; btn.textContent = 'Save New Password →';
+      if (!res.ok) return setMsg(authMsg, 'err', res.error || 'Reset link expired. Please request a fresh link.');
+      window.history.replaceState({}, '', './account.html');
+      switchMode('signin');
+      setMsg(authMsg, 'ok', 'Password updated! You can now sign in with your new password.');
+    });
+
+    // Sign Out
+    document.getElementById('signOutBtn').addEventListener('click', async () => {
+      await signOutWeb();
+      dashView.hidden = true;
+      authView.hidden = false;
+      switchMode('signin');
+      setMsg(authMsg, 'ok', 'Signed out cleanly.');
+    });
+
+    // Confirm Permanent Delete
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('confirmDeleteBtn');
+      btn.disabled = true; btn.textContent = 'Deleting...';
+      const res = await deleteAccountPermanently();
+      btn.disabled = false; btn.textContent = 'Yes, Delete';
+      delDialog.close();
+      if (!res.ok) return setMsg(dashMsg, 'err', res.error);
+      dashView.hidden = true;
+      authView.hidden = false;
+      switchMode('signin');
+      setMsg(authMsg, 'ok', 'Your CleanHeart account and cloud data have been permanently deleted.');
+    });
+  </script>
+</body>
+</html>

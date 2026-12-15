@@ -2,154 +2,3048 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CleanHeart — Guard Your Heart, Reclaim Your Focus</title>
-  <meta name="description" content="CleanHeart is a private, faith-centered habit recovery companion built for Muslims: streak journey, 1-tap SOS rescue, daily Qur'an, Heart companion, and anonymous brotherhood." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CleanHeart — Help Your Heart Heal from Temptation</title>
+  <meta name="description" content="CleanHeart blocks explicit sites on-device with Apple Screen Time, stops late-night urges in 60 seconds with SOS breathing &amp; du'a, and anchors recovery in daily Qur'an, 24/7 Heart AI, and an anonymous brotherhood." />
+  <meta name="theme-color" content="#9EDCFF" />
+  <link rel="canonical" href="https://cleanheart.app/" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cleanheart.app/" />
+  <meta property="og:title" content="CleanHeart — Help Your Heart Heal from Temptation" />
+  <meta property="og:description" content="On-device Screen Time shield, 60-second SOS breathing &amp; du'a, daily Qur'an, 24/7 Heart AI, and anonymous brotherhood. 100% private. Built for Muslims." />
+  <meta property="og:image" content="https://cleanheart.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CleanHeart — Guard Your Heart, Reclaim Your Focus" />
+  <meta name="twitter:description" content="On-device Screen Time blocker, 60s SOS rescue, daily Qur'an, and anonymous brotherhood. 100% private." />
+  <meta name="twitter:image" content="https://cleanheart.app/og-image.png" />
+
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+  <!-- Resource hints & critical LCP preload -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/ui/scenery-olive.avif" type="image/avif" fetchpriority="high" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --coral: #fd5d6a;
-      --coral-dark: #c13a47;
-      --ink: #1a1a1a;
-      --muted: #6b7280;
-      --bg: #f6f5f9;
-      --line: #e5e7eb;
+      --sky-top: #9EDCFF;
+      --sky-mid: #D9F2FF;
+      --cream: #FAF9FA;
+      --paper: #FFFFFF;
+      --ink: #211C28;
+      --ink-2: #4B4358;
+      --muted: #6F6680;
+      --faint: #9CA3AF;
+      --line: #E5E7EB;
+      --card-border: #EFEFEF;
+      --coral: #FD5D6A;
+      --coral-dark: #C13A47;
+      --coral-soft: #FFF0F2;
+      --grass-1: #71C678;
+      --grass-2: #4A9F51;
+      --grass-deep: #2E7D3B;
+      --night-1: #0B1B3B;
+      --night-2: #162E5C;
+      --gold: #F5A63B;
+      --green-ok: #16A34A;
+      --display: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ios: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Rubik", sans-serif;
+      --arabic: "Amiri Quran", Georgia, serif;
+      --radius-card: 24px;
+      --radius-btn: 16px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Rubik', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #eff6ff 0%, #f6f5f9 360px, #f6f5f9 100%);
+      font-family: var(--display);
+      background: var(--cream);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.5;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      margin-bottom: 28px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; }
-    .brand-mark {
-      width: 44px; height: 44px; border-radius: 14px; background: var(--coral);
-      box-shadow: 0 4px 0 var(--coral-dark); display: flex; align-items: center; justify-content: center;
-    }
-    nav { display: flex; gap: 18px; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
-    nav a:hover { color: var(--ink); }
+    img, svg { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 10px; }
 
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    .inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-inline: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+    }
+
+    /* =====================================================================
+       BUTTONS (Tactile 3D CleanHeart & Brainrot Pill)
+       ===================================================================== */
+    .btn-coral {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--coral);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      padding: 14px 24px;
+      border-radius: 16px;
+      box-shadow: 0 5px 0 var(--coral-dark), 0 12px 26px rgba(253, 93, 106, 0.28);
+      transition: transform 0.14s cubic-bezier(0.2, 1.4, 0.4, 1), box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    .btn-coral:hover { filter: brightness(1.03); transform: translateY(-1px); box-shadow: 0 6px 0 var(--coral-dark), 0 16px 32px rgba(253, 93, 106, 0.34); }
+    .btn-coral:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--coral-dark), 0 4px 10px rgba(253, 93, 106, 0.22); }
+
+    .btn-store {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: #141219;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 16px;
+      box-shadow: 0 5px 0 #000, 0 14px 28px rgba(20, 18, 25, 0.2);
+      transition: transform 0.14s cubic-bezier(0.2, 1.4, 0.4, 1), box-shadow 0.14s ease;
+    }
+    .btn-store:hover { transform: translateY(-1px); box-shadow: 0 6px 0 #000, 0 18px 34px rgba(20, 18, 25, 0.26); }
+    .btn-store:active { transform: translateY(3px); box-shadow: 0 2px 0 #000; }
+    .btn-store .st-small { display: block; font-size: 0.68rem; font-weight: 500; opacity: 0.85; line-height: 1.05; letter-spacing: 0.01em; }
+    .btn-store .st-big { display: block; font-size: 1.12rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 rgba(33, 28, 40, 0.12), 0 8px 20px rgba(33, 28, 40, 0.06);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-pill:hover { transform: translateY(-1px); box-shadow: 0 3px 0 rgba(33, 28, 40, 0.14), 0 10px 22px rgba(33, 28, 40, 0.09); }
+    .btn-pill:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(33, 28, 40, 0.14); }
+
+    /* =====================================================================
+       NAVIGATION & HERO (1:1 Brainrot Sky-to-Cream Silhouette)
+       ===================================================================== */
     .hero {
-      background: #fff; border-radius: 28px; padding: 42px 34px; border: 1px solid #efefef;
-      box-shadow: 0 8px 0 var(--line); display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
-    }
-    .badge {
-      display: inline-block; background: #fff0f1; color: var(--coral-dark);
-      font-weight: 700; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
-      padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
-    }
-    h1 { font-size: 38px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 900; margin-bottom: 14px; }
-    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px;
-      padding: 13px 20px; border-radius: 16px; background: var(--coral); color: #fff;
-      box-shadow: 0 5px 0 var(--coral-dark);
-    }
-    .btn-ghost { background: #f3f4f6; color: var(--ink); box-shadow: 0 5px 0 #d1d5db; }
-    .mascot-stage {
-      background: linear-gradient(180deg, #9dd3ff 0%, #d8f1ff 56%, #59a86d 56%, #3f8b53 100%);
-      border-radius: 24px; padding: 26px 20px; text-align: center; border: 2px solid #e5e7eb;
-    }
-    .streak-pill {
-      display: inline-block; margin-top: 10px; background: #fff; color: var(--ink);
-      font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 999px;
-      box-shadow: 0 3px 0 #d1d5db;
+      position: relative;
+      background: linear-gradient(180deg, #9EDCFF 0%, #D9F2FF 44%, #FAF9FA 83%);
+      padding-top: 22px;
+      overflow: hidden;
     }
 
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
-    .feat {
-      background: #fff; border-radius: 22px; padding: 22px; border: 1px solid #efefef;
+    .hero-clouds {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .cloud {
+      position: absolute;
+      opacity: 0.82;
+      will-change: transform;
+      animation: drift var(--dur, 90s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    .cloud.c1 { top: 74px; left: -240px; width: 210px; --dur: 86s; --delay: -18s; }
+    .cloud.c2 { top: 158px; left: -260px; width: 165px; opacity: 0.65; --dur: 112s; --delay: -62s; }
+    .cloud.c3 { top: 245px; left: -220px; width: 190px; opacity: 0.72; --dur: 98s; --delay: -38s; }
+    @keyframes drift {
+      from { transform: translate3d(-10vw, 0, 0); }
+      to { transform: translate3d(135vw, 0, 0); }
+    }
+
+    .nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      overflow: hidden;
+      box-shadow: 0 3px 0 rgba(193, 58, 71, 0.32);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink-2);
+    }
+    .nav-links a { transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-signin {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+    .nav-signin:hover { background: rgba(255, 255, 255, 0.55); }
+
+    .hero-copy {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      max-width: 780px;
+      margin: 12px auto 0;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 3px 0 rgba(33, 28, 40, 0.06);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero-eyebrow .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--coral);
+      box-shadow: 0 0 0 3px rgba(253, 93, 106, 0.22);
+    }
+    .hero h1 {
+      font-size: clamp(2.65rem, 5.1vw, 4.65rem);
+      font-weight: 900;
+      line-height: 0.97;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      max-width: 15ch;
+      margin: 0 auto 16px;
+      color: var(--ink);
+    }
+    .hero .lead {
+      font-size: clamp(1.04rem, 1.45vw, 1.24rem);
+      color: var(--ink-2);
+      max-width: 50ch;
+      margin: 0 auto 26px;
+      font-weight: 500;
+    }
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-bottom: 14px;
+    }
+    .hero-micro {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      opacity: 0.88;
+    }
+
+    /* Hero Stage: Emerging iPhone + Left/Right Floating iOS Notifications */
+    .hstage {
+      position: relative;
+      z-index: 4;
+      max-width: 1020px;
+      margin: 34px auto 0;
+      height: 455px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .hstage::after {
+      content: "";
+      position: absolute;
+      left: -40px;
+      right: -40px;
+      bottom: 0;
+      height: 118px;
+      background: linear-gradient(180deg, rgba(250, 249, 250, 0) 0%, rgba(250, 249, 250, 0.92) 68%, #FAF9FA 100%);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .hphone {
+      position: relative;
+      width: 318px;
+      height: 610px;
+      border-radius: 52px;
+      background: #1C1B20;
+      padding: 11px;
+      box-shadow:
+        inset 0 0 0 2px #3A3940,
+        inset 0 0 0 4px #111,
+        0 28px 54px rgba(24, 60, 30, 0.24);
+      z-index: 4;
+      flex-shrink: 0;
+      contain: layout style paint;
+    }
+    .hphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 42px;
+      overflow: hidden;
+      background: #3D8B4C;
+      color: #fff;
+      font-family: var(--display);
+    }
+    .hphone-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+    }
+    .hphone-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 22px 0;
+      font-family: var(--ios);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+    .island {
+      width: 84px;
+      height: 23px;
+      border-radius: 999px;
+      background: #0D0C10;
+      margin: 0 auto;
+    }
+    .hphone-hdr {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px 0;
+    }
+    .hphone-greet { font-size: 16px; font-weight: 800; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.16); }
+    .hphone-flame {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      padding: 4px 10px 4px 7px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+    }
+    .hphone-flame img { width: 18px; height: 18px; }
+    .hphone-mascot {
+      position: relative;
+      z-index: 3;
+      width: 148px;
+      height: 122px;
+      margin: 6px auto -8px;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.16));
+      transition: transform 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+    }
+    .hphone-mascot.pop { transform: scale(1.12) translateY(-6px); }
+    .hphone-counter {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .hphone-num {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      -webkit-text-stroke: 6px #fff;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.16));
+      display: inline-block;
+    }
+    .hphone-unit {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      margin-left: 5px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+    .hphone-prog-wrap {
+      position: relative;
+      z-index: 3;
+      margin: 10px 18px 0;
+    }
+    .hphone-prog {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+    .hphone-prog-fill {
+      height: 100%;
+      width: 47%;
+      background: linear-gradient(90deg, #FD5D6A, #FF838D);
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.2, 1.2, 0.4, 1);
+    }
+    .hphone-meta {
+      margin: 7px auto 0;
+      display: table;
+      background: rgba(16, 56, 26, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+    .hphone-tiles {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin: 14px 16px 0;
+    }
+    .hphone-tile {
+      background: rgba(24, 72, 34, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .hphone-tile img { width: 32px; height: 32px; margin: 0 auto 6px; }
+    .hphone-tile span { display: block; font-size: 12px; font-weight: 700; line-height: 1.2; }
+    .hphone-verse {
+      position: relative;
+      z-index: 3;
+      margin: 10px 16px 0;
+      background: rgba(24, 72, 34, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: right;
+    }
+    .hphone-verse .ar { font-family: var(--arabic); font-size: 16px; line-height: 1.65; color: #fff; }
+    .hphone-verse .en { text-align: left; font-size: 10.5px; color: rgba(255, 255, 255, 0.9); margin-top: 2px; }
+
+    /* Flanking Interactive iOS Notification Cards (1:1 Brainrot Signature) */
+    .note {
+      position: absolute;
+      z-index: 5;
+      width: 286px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      padding: 15px 16px;
+      box-shadow: 0 18px 40px rgba(33, 60, 90, 0.14), 0 2px 0 rgba(33, 28, 40, 0.05);
+      font-family: var(--ios);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    .note:hover, .note:focus-within { animation-play-state: paused; }
+    .note.l { left: 26px; top: 56px; animation-delay: 0s; }
+    .note.r { right: 26px; top: 138px; animation-delay: -3s; }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .note-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #6B7280;
+    }
+    .note-app { display: flex; align-items: center; gap: 7px; }
+    .note-app img, .note-ico {
+      width: 20px; height: 20px; border-radius: 6px; object-fit: cover;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .note-ico { background: #16A34A; color: #fff; font-size: 11px; }
+    .note-title { font-size: 14px; font-weight: 700; color: #1C1C1E; margin-bottom: 3px; }
+    .note-body { font-size: 13.5px; color: #3A3A3C; line-height: 1.4; }
+    .note-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+    .note-btn-y {
+      width: 100%;
+      background: var(--coral);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      box-shadow: 0 3px 0 var(--coral-dark);
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+    .note-btn-y:hover { filter: brightness(1.04); }
+    .note-btn-y:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--coral-dark); }
+    .note-btn-y.done { background: var(--green-ok); box-shadow: 0 3px 0 #15803D; }
+    .note-btn-n {
+      width: 100%;
+      color: #D63849;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      transition: background 0.15s ease;
+    }
+    .note-btn-n:hover { background: rgba(253, 93, 106, 0.08); }
+
+    /* =====================================================================
+       HONEST ARCHITECTURE & TRUST STRIP
+       ===================================================================== */
+    .trust-strip {
+      position: relative;
+      z-index: 8;
+      padding: 28px 0 56px;
+    }
+    .trust-label {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .trust-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 14px;
+    }
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 3px 0 var(--line);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .trust-chip svg { width: 17px; height: 17px; color: var(--coral); flex-shrink: 0; }
+    .trust-chip.green svg { color: var(--green-ok); }
+
+    /* =====================================================================
+       SHOWSTOPPER: STICKY SCROLL-DRIVEN 3-ACT STORY (1:1 Brainrot World Card)
+       ===================================================================== */
+    .story {
+      position: relative;
+      height: 270vh;
+      margin-bottom: 40px;
+    }
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px max(20px, env(safe-area-inset-left));
+    }
+    .story-world {
+      position: relative;
+      width: 100%;
+      max-width: 1180px;
+      height: min(86svh, 760px);
+      min-height: 580px;
+      border-radius: 40px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #8ED6FF 0%, #D6F1FF 62%, #E8F8FF 100%);
+      box-shadow: 0 24px 64px rgba(33, 28, 40, 0.1), 0 0 0 1px rgba(33, 28, 40, 0.06);
+      contain: layout style paint;
+    }
+
+    /* Storm overcast & Golden dawn sky overlays */
+    .sky-dim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #8991A4 0%, #BCC1CE 60%, #CFD2DA 100%);
+      opacity: 0;
+      transition: opacity 0.22s linear;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .sky-dawn {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #74C7FF 0%, #CBEBFF 54%, #FFF3DC 100%);
+      opacity: 0;
+      transition: opacity 0.25s linear;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Rolling SVG meadow layers (healthy green vs wilted gray) */
+    .story-hills {
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: -2px;
+      height: 44%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .story-hills svg { width: 100%; height: 100%; preserveAspectRatio: none; }
+    .hills-rot {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.25s linear;
+    }
+
+    /* Story Caption */
+    .story-caption {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      padding: 36px 24px 0;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .story-caption h2 {
+      font-size: clamp(1.9rem, 4.1vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+      margin-bottom: 10px;
+    }
+    .story-caption p {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    /* Left Floating Clarity Widget (.st) */
+    .st-card {
+      position: absolute;
+      left: 34px;
+      top: 50%;
+      transform: translateY(-42%);
+      z-index: 7;
+      width: 256px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: 0 14px 36px rgba(33, 28, 40, 0.15);
+      font-family: var(--ios);
+    }
+    .st-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .st-kicker { font-size: 12px; font-weight: 600; color: #6B7280; }
+    .st-pill {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.05em; color: #6B7280;
+      border: 1px solid #E5E7EB; border-radius: 6px; padding: 2px 6px;
+    }
+    .st-avg-val {
+      font-size: 26px; font-weight: 800; color: #1C1C1E; letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums; line-height: 1.15;
+    }
+    .st-delta {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 600; color: #16A34A; margin: 3px 0 14px;
+    }
+    .st-delta.bad { color: #DC2626; }
+    .st-delta-arrow { display: inline-block; transition: transform 0.25s ease; }
+    .st-chart {
+      position: relative;
+      height: 92px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      align-items: end;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #EFEFEF;
+    }
+    .st-avg-line {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: 66%;
+      border-top: 1.5px dashed #34C759;
+      transition: bottom 0.2s linear, border-color 0.2s linear;
+      pointer-events: none;
+    }
+    .st-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
+    .st-bar {
+      width: 100%;
+      border-radius: 5px 5px 2px 2px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column-reverse;
+      height: var(--h, 60%);
+      transition: height 0.2s linear;
+    }
+    .st-seg-a { height: 48%; background: #4A9F51; transition: background 0.25s linear; }
+    .st-seg-b { height: 32%; background: #FD5D6A; transition: background 0.25s linear; }
+    .st-seg-c { height: 20%; background: #F5A63B; transition: background 0.25s linear; }
+    .st-day { position: absolute; bottom: 2px; font-size: 10px; font-weight: 700; color: #8A8A8E; }
+    .st-legend { display: flex; gap: 10px; margin-top: 9px; font-size: 10.5px; font-weight: 600; color: #6B7280; }
+    .st-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+
+    /* Center Mascot Crossfade Stage */
+    .story-mascot-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: 122px;
+      transform: translateX(-50%);
+      width: clamp(210px, 24vw, 290px);
+      height: clamp(175px, 20vw, 240px);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .story-mascot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.14));
+    }
+    .story-mascot.active { opacity: 1; transform: scale(1); }
+
+    /* Temptation & Shame Notification Swarm (Mid-Scroll Valley) */
+    .swarm {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .nf {
+      position: absolute;
+      width: clamp(200px, 21vw, 255px);
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 18px;
+      padding: 11px 13px;
+      box-shadow: 0 14px 32px rgba(24, 28, 40, 0.18);
+      font-family: var(--ios);
+      opacity: 0;
+      transform: translate3d(0, 16px, 0) scale(0.88);
+      transition: opacity 0.32s ease, transform 0.42s cubic-bezier(0.2, 1.35, 0.4, 1);
+    }
+    .nf.on { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    .nf-h { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: #6B7280; margin-bottom: 3px; }
+    .nf-t { font-size: 12.5px; font-weight: 700; color: #1C1C1E; line-height: 1.25; }
+    .nf-b { font-size: 11.5px; color: #4B5563; line-height: 1.3; margin-top: 2px; }
+    .nf-tag { display: inline-block; width: 13px; height: 13px; border-radius: 4px; margin-right: 5px; vertical-align: -2px; }
+
+    .nf1 { left: 41%; top: 28%; }
+    .nf2 { left: 66%; top: 29%; }
+    .nf3 { left: 26%; top: 39%; }
+    .nf4 { left: 69%; top: 47%; }
+    .nf5 { left: 65%; top: 66%; }
+    .nf6 { left: 25%; top: 59%; }
+    .nf7 { left: 19%; top: 76%; }
+
+    /* Story Bottom Purity Gauge + Phase Controls */
+    .story-meter {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 8;
+      width: min(360px, 86%);
+      text-align: center;
+    }
+    .story-pct {
+      font-size: clamp(2.6rem, 4.2vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      -webkit-text-stroke: 6px #fff;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.14));
+      margin-bottom: 8px;
+    }
+    .story-bar-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+    .story-bar-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(1);
+      background: #2FCB6B;
+      border-radius: 999px;
+      transition: background-color 0.25s linear;
+    }
+    .story-pills {
+      display: inline-flex;
+      gap: 6px;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .story-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .story-pill.active { background: var(--ink); color: #fff; }
+
+    /* =====================================================================
+       CURVED MEADOW FEATURE BANDS (1:1 Brainrot .band + .meadow)
+       ===================================================================== */
+    .band {
+      position: relative;
+      padding: 86px 0 0;
+      overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 780px;
+    }
+    .band-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+      padding-inline: 20px;
+    }
+    .band-head h2 {
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+    .band-head p {
+      font-size: clamp(1rem, 1.4vw, 1.16rem);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .meadow {
+      position: relative;
+      padding: 18px 0 64px;
+    }
+    .meadow::before {
+      content: "";
+      position: absolute;
+      left: -6%;
+      right: -6%;
+      top: 185px;
+      bottom: 0;
+      background: linear-gradient(180deg, #71C678 0%, #4A9F51 100%);
+      border-radius: 50% 50% 0 0 / 52px 52px 0 0;
+      z-index: 0;
+    }
+    .meadow.night::before {
+      background: linear-gradient(180deg, #1E3A6D 0%, #0E2249 100%);
+    }
+
+    .phones-grid {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-inline: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .phone-col { display: flex; flex-direction: column; align-items: center; }
+    .phone-col.mid { transform: translateY(-22px); }
+
+    /* Sleek Mini iPhone 15 Pro Frame */
+    .mphone {
+      width: 100%;
+      max-width: 288px;
+      aspect-ratio: 9 / 19.1;
+      border-radius: 44px;
+      background: #1C1B20;
+      padding: 9px;
+      box-shadow:
+        inset 0 0 0 2px #3A3940,
+        0 24px 44px rgba(20, 44, 24, 0.28);
+      transition: transform 0.25s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+    .mphone:hover { transform: translateY(-5px); }
+    .mscreen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #F8FAFC;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      font-family: var(--display);
+    }
+    .mbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px 4px;
+      font-family: var(--ios);
+      font-size: 11px;
+      font-weight: 700;
+      z-index: 4;
+    }
+    .misland { width: 68px; height: 19px; border-radius: 999px; background: #0D0C10; }
+
+    .phone-cap {
+      margin-top: 16px;
+      text-align: center;
+      color: #fff;
+    }
+    .phone-cap strong { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.01em; }
+    .phone-cap span { display: block; font-size: 0.86rem; opacity: 0.9; margin-top: 2px; max-width: 26ch; }
+
+    /* Phone 1: Live SOS Breathing Screen */
+    .sc-sos {
+      background: linear-gradient(180deg, #F0FDFA 0%, #CCFBF1 58%, #6ED4C1 100%);
+      padding: 0 13px 14px;
+      justify-content: space-between;
+    }
+    .sos-pill-row { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .sos-chip { background: rgba(255, 255, 255, 0.9); color: #0F766E; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .sos-heart-stage { text-align: center; margin: 8px 0 4px; }
+    .sos-ring {
+      width: 112px; height: 112px; margin: 0 auto; border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 93, 106, 0.16), rgba(45, 212, 191, 0.08));
+      display: flex; align-items: center; justify-content: center;
+      animation: breathPulse 8s ease-in-out infinite;
+    }
+    @keyframes breathPulse {
+      0%, 100% { transform: scale(0.92); }
+      40% { transform: scale(1.12); }
+    }
+    .sos-ring svg { width: 76px; height: 76px; }
+    .sos-cue { font-size: 20px; font-weight: 900; color: #134E4A; margin-top: 6px; letter-spacing: -0.02em; }
+    .sos-sub { font-size: 10.5px; font-weight: 700; color: #0F766E; }
+    .sos-dua {
+      background: #fff;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.14);
+    }
+    .sos-dua-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 10.5px; font-weight: 800; }
+    .sos-dua-badge { background: #ECFDF5; color: #15803D; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; }
+    .sos-ar { font-family: var(--arabic); font-size: 17px; text-align: right; line-height: 1.7; color: var(--ink); }
+    .sos-tr { font-size: 10px; color: var(--muted); font-weight: 600; margin: 2px 0 8px; }
+    .sos-ameen {
+      width: 100%; background: #16A34A; color: #fff; font-weight: 800; font-size: 11.5px;
+      padding: 8px; border-radius: 10px; box-shadow: 0 3px 0 #15803D;
+      transition: transform 0.12s ease;
+    }
+    .sos-ameen:active { transform: translateY(2px); }
+
+    /* Phone 2: On-Device Screen Time Blocker */
+    .sc-block {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+      padding: 0 14px 14px;
+      justify-content: space-between;
+    }
+    .blk-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #ECFDF5; border: 1px solid #BBF7D0; color: #15803D;
+      font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      margin-top: 6px; align-self: flex-start;
+    }
+    .blk-h { font-size: 18px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; margin-top: 8px; }
+    .blk-p { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 500; }
+    .blk-shield-wrap {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      margin: 10px 0;
+    }
+    .blk-shield {
+      width: 78px; height: 86px;
+      filter: drop-shadow(0 12px 24px rgba(34, 197, 94, 0.34));
+      transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1), filter 0.25s ease;
+    }
+    .blk-tag {
+      position: absolute; font-size: 9.5px; font-weight: 800; padding: 4px 9px;
+      border-radius: 999px; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+    }
+    .blk-tag.t1 { left: 0; bottom: 8px; background: #141219; color: #fff; transform: rotate(-5deg); }
+    .blk-tag.t2 { right: 0; bottom: 4px; background: #fff; color: var(--ink); border: 1px solid #E5E7EB; transform: rotate(4deg); }
+    .blk-toggle-card {
+      background: #fff; border: 1px solid #DCFCE7; border-radius: 16px; padding: 11px;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.08);
+    }
+    .blk-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .blk-row strong { font-size: 12px; display: block; }
+    .blk-row small { font-size: 10px; color: #16A34A; font-weight: 700; }
+    .ios-switch {
+      width: 42px; height: 24px; border-radius: 999px; background: #22C55E;
+      padding: 2px; display: flex; justify-content: flex-end; transition: background 0.2s ease; flex-shrink: 0;
+    }
+    .ios-switch[aria-pressed="false"] { background: #D1D5DB; justify-content: flex-start; }
+    .ios-switch span { width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
+    .blk-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+    .blk-mini { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 8px; font-size: 10px; }
+    .blk-mini b { display: block; font-size: 10.5px; color: var(--ink); }
+    .blk-mini span { color: var(--muted); }
+    .blk-cta {
+      width: 100%; background: var(--coral); color: #fff; font-weight: 800; font-size: 12px;
+      padding: 10px; border-radius: 13px; box-shadow: 0 3px 0 var(--coral-dark); text-align: center;
+    }
+
+    /* Phone 3: 24/7 Heart AI Companion */
+    .sc-chat {
+      background: #F3F4F6;
+      padding: 0 12px 12px;
+      justify-content: space-between;
+    }
+    .chat-hdr {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff; margin: 4px -12px 0; padding: 8px 14px;
+      border-bottom: 1px solid #ECECEC;
+    }
+    .chat-hdr img { width: 28px; height: 28px; border-radius: 8px; }
+    .chat-hdr strong { font-size: 12.5px; display: block; line-height: 1.1; }
+    .chat-hdr small { font-size: 10px; color: #16A34A; font-weight: 700; }
+    .chat-quote {
+      background: #fff; border-radius: 14px; padding: 9px 10px; text-align: center;
+      font-size: 11px; font-weight: 800; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+      margin: 8px 0 4px;
+    }
+    .chat-msgs { display: flex; flex-direction: column; gap: 7px; flex: 1; justify-content: center; }
+    .msg {
+      max-width: 88%; padding: 8px 10px; border-radius: 14px; font-size: 10.5px; line-height: 1.38; font-weight: 500;
+    }
+    .msg.u { align-self: flex-end; background: var(--coral); color: #fff; border-bottom-right-radius: 4px; }
+    .msg.ai { align-self: flex-start; background: #fff; color: var(--ink); border-bottom-left-radius: 4px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); }
+    .msg.ai ol { padding-left: 15px; margin-top: 5px; font-weight: 700; color: var(--ink); }
+    .chat-input {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #fff; border: 1px solid #E5E7EB; border-radius: 999px; padding: 6px 6px 6px 12px;
+      font-size: 10.5px; color: var(--faint); font-weight: 600;
+    }
+    .chat-send {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--coral); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px;
+    }
+
+    /* Phone 4: Daily Qur'an */
+    .sc-quran { background: #F6F5F9; padding: 0 12px 12px; justify-content: space-between; }
+    .q-reciter {
+      display: inline-flex; align-items: center; gap: 6px; background: #141219; color: #fff;
+      font-size: 9.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; align-self: center; margin-top: 4px;
+    }
+    .q-reciter .q-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+    .q-card { background: #fff; border-radius: 16px; padding: 11px; border: 1px solid #EFEFEF; box-shadow: 0 3px 0 #E5E7EB; }
+    .q-ref { display: inline-block; background: #F3F4F6; color: var(--muted); font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-bottom: 5px; }
+    .q-ar { font-family: var(--arabic); font-size: 18px; text-align: right; line-height: 1.75; color: var(--ink); }
+    .q-en { font-size: 10.5px; color: var(--ink-2); font-weight: 600; margin-top: 3px; }
+
+    /* Phone 5: Interactive Day/Night Worlds Phone */
+    .sc-world {
+      background: #13254B;
+      color: #fff;
+      padding: 0 13px 14px;
+      justify-content: space-between;
+    }
+    .sc-world-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transition: opacity 0.35s ease;
+    }
+    .sc-world-inner { position: relative; z-index: 3; display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
+    .w-badge-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 9px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+    }
+    .w-badge-card img { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+    .w-badge-card .wk { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--coral); }
+    .w-badge-card strong { font-size: 13px; display: block; line-height: 1.15; }
+    .w-badge-card span { font-size: 10px; color: var(--muted); display: block; margin-top: 2px; line-height: 1.25; }
+    .w-verse-box {
+      background: rgba(12, 24, 52, 0.62);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 9px 11px;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.38;
+    }
+    .world-switcher {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 26px auto 0;
+      padding-inline: 16px;
+      max-width: 960px;
+    }
+    .w-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.16s ease, transform 0.14s ease, color 0.16s ease;
+    }
+    .w-pill:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .w-pill.active { background: #fff; color: var(--ink); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2); }
+
+    /* Phone 6: Anonymous Brotherhood */
+    .sc-comm { background: #F8FAFC; padding: 0 11px 12px; justify-content: space-between; }
+    .comm-pill {
+      align-self: flex-end; background: #16A34A; color: #fff; font-size: 9.5px; font-weight: 800;
+      padding: 4px 9px; border-radius: 999px; margin-top: 2px;
+    }
+    .comm-post {
+      background: #fff; border: 1px solid #EFEFEF; border-radius: 15px; padding: 10px;
+      box-shadow: 0 3px 0 #E5E7EB;
+    }
+    .comm-top { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+    .comm-av {
+      width: 24px; height: 24px; border-radius: 50%; font-size: 9.5px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .comm-name { font-size: 11px; font-weight: 800; }
+    .comm-streak { font-size: 9.5px; font-weight: 700; color: #D97706; background: #FFFBEB; padding: 1px 6px; border-radius: 999px; margin-left: 4px; }
+    .comm-txt { font-size: 10.5px; color: var(--ink-2); line-height: 1.38; margin-bottom: 7px; }
+    .comm-foot { display: flex; align-items: center; gap: 8px; }
+    .dua-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #FFF0F2; color: var(--coral-dark); font-size: 10px; font-weight: 800;
+      padding: 4px 9px; border-radius: 999px; transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .dua-btn:hover { background: #FFE1E5; }
+    .dua-btn.sent { background: #ECFDF5; color: #15803D; transform: scale(1.05); }
+
+    /* =====================================================================
+       14-WORLD WATERCOLOR GALLERY STRIP
+       ===================================================================== */
+    .worlds-strip {
+      padding: 72px 0 36px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 420px;
+    }
+    .worlds-rail {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 10px max(20px, calc(50% - 600px)) 22px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .worlds-rail::-webkit-scrollbar { display: none; }
+    .wcard {
+      flex: 0 0 184px;
+      scroll-snap-align: start;
+      background: #fff;
+      border-radius: 22px;
+      padding: 10px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 5px 0 var(--line);
+      transition: transform 0.2s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+    .wcard:hover { transform: translateY(-5px); }
+    .wcard img { width: 100%; aspect-ratio: 1; border-radius: 15px; object-fit: cover; }
+    .wcard-day { font-size: 0.72rem; font-weight: 800; color: var(--coral); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 9px; }
+    .wcard h3 { font-size: 0.98rem; font-weight: 800; margin-top: 1px; }
+    .wcard p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    /* =====================================================================
+       WHY WILLPOWER FAILS (BEFORE / AFTER) + 3 STEPS
+       ===================================================================== */
+    .section-pad {
+      padding: 76px 0;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 620px;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .cmp-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 30px 28px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 6px 0 var(--line);
+    }
+    .cmp-card.after {
+      border-color: #FFD1D6;
+      box-shadow: 0 6px 0 #F9C1C8;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF8F9 100%);
+    }
+    .cmp-kicker {
+      display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .cmp-card.before .cmp-kicker { background: #F3F4F6; color: var(--muted); }
+    .cmp-card.after .cmp-kicker { background: var(--coral-soft); color: var(--coral-dark); }
+    .cmp-card h3 { font-size: 1.45rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .cmp-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .cmp-list li { display: flex; align-items: flex-start; gap: 11px; font-size: 0.96rem; color: var(--ink-2); font-weight: 500; }
+    .cmp-ic {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900;
+    }
+    .cmp-card.before .cmp-ic { background: #F3F4F6; color: #9CA3AF; }
+    .cmp-card.after .cmp-ic { background: #DCFCE7; color: #16A34A; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      max-width: 980px;
+      margin: 28px auto 0;
+    }
+    .step-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px 22px;
+      border: 1px solid var(--card-border);
       box-shadow: 0 5px 0 var(--line);
     }
-    .feat h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
-    .feat p { font-size: 14px; color: var(--muted); }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 12px;
+      background: var(--coral-soft); color: var(--coral-dark);
+      font-weight: 900; font-size: 0.95rem; margin-bottom: 12px;
+    }
+    .step-card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 6px; }
+    .step-card p { font-size: 0.92rem; color: var(--muted); }
 
-    footer { text-align: center; margin-top: 34px; color: var(--muted); font-size: 13px; }
-    footer a { color: var(--ink); font-weight: 600; text-decoration: none; }
+    /* =====================================================================
+       PRIVACY & DIGNITY VAULT (Beats Unchaind's Gaps)
+       ===================================================================== */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .vault-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px 20px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 5px 0 var(--line);
+    }
+    .vault-ic {
+      width: 44px; height: 44px; border-radius: 14px; background: #ECFDF5; color: #16A34A;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .vault-card:nth-child(2) .vault-ic { background: #EFF6FF; color: #2563EB; }
+    .vault-card:nth-child(3) .vault-ic { background: #FFF7ED; color: #D97706; }
+    .vault-card:nth-child(4) .vault-ic { background: #FFF0F2; color: var(--coral-dark); }
+    .vault-card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+    .vault-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
 
+    /* =====================================================================
+       BROTHERHOOD MARQUEE (1:1 Brainrot Edge-Masked Draggable Marquee)
+       ===================================================================== */
+    .proof {
+      padding: 76px 0 64px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 540px;
+    }
+    .marq {
+      margin-top: 34px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      cursor: grab;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      user-select: none;
+    }
+    .marq::-webkit-scrollbar { display: none; }
+    .marq.drag { cursor: grabbing; }
+    .marq-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      padding: 8px 24px 16px;
+    }
+    .review {
+      flex: 0 0 328px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 22px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 0 rgba(33, 28, 40, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .rev-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .rev-user { display: flex; align-items: center; gap: 9px; }
+    .rev-av {
+      width: 34px; height: 34px; border-radius: 50%; font-weight: 900; font-size: 0.8rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .rev-user strong { font-size: 0.94rem; font-weight: 800; display: block; line-height: 1.1; }
+    .rev-user span { font-size: 0.76rem; font-weight: 700; color: #D97706; }
+    .rev-tag { font-size: 0.72rem; font-weight: 800; background: #ECFDF5; color: #15803D; padding: 3px 9px; border-radius: 999px; }
+    .review p { font-size: 0.94rem; color: var(--ink-2); line-height: 1.5; }
+    .rev-foot { font-size: 0.8rem; font-weight: 700; color: var(--muted); display: flex; gap: 14px; }
+
+    /* =====================================================================
+       TRANSPARENT PRICING (Honest App Store Plans)
+       ===================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      max-width: 940px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+    .plan {
+      position: relative;
+      background: #fff;
+      border-radius: 26px;
+      padding: 28px 24px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 5px 0 var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plan.best {
+      border: 2px solid var(--coral);
+      box-shadow: 0 7px 0 #F4B4BC, 0 18px 36px rgba(253, 93, 106, 0.14);
+      transform: translateY(-6px);
+    }
+    .plan-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--coral); color: #fff; font-size: 0.72rem; font-weight: 900;
+      letter-spacing: 0.07em; padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+      box-shadow: 0 3px 0 var(--coral-dark);
+    }
+    .plan h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .plan-price { font-size: 2.35rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin: 10px 0 4px; }
+    .plan-price span { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+    .plan-sub { font-size: 0.86rem; font-weight: 700; color: var(--coral-dark); min-height: 22px; margin-bottom: 16px; }
+    .plan ul { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; font-size: 0.88rem; color: var(--ink-2); }
+    .plan ul li::before { content: "✓"; color: var(--green-ok); font-weight: 900; margin-right: 8px; }
+    .pricing-note {
+      text-align: center; max-width: 680px; margin: 22px auto 0;
+      font-size: 0.84rem; color: var(--muted); font-weight: 500;
+    }
+
+    /* =====================================================================
+       FAQ ACCORDION (Modern Web Guidance: native <details> + ::details-content)
+       ===================================================================== */
+    .faq {
+      padding: 68px 0 84px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 720px;
+    }
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq details {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 3px 0 rgba(33, 28, 40, 0.05);
+      overflow: hidden;
+    }
+    .faq summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 19px 22px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::before {
+      content: "";
+      inline-size: 1.15em;
+      block-size: 1.15em;
+      flex-shrink: 0;
+      background-color: var(--coral);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+    .faq details[open] > summary::before { rotate: 0deg; }
+    .faq details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    .faq details:not([open])::details-content { block-size: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .faq summary::before { transition: rotate 0.22s ease; }
+      .faq details::details-content {
+        transition: block-size 0.28s ease, content-visibility 0.28s ease, display 0.28s ease;
+        transition-behavior: allow-discrete;
+      }
+    }
+    .faq-ans {
+      padding: 0 22px 20px 52px;
+      color: var(--ink-2);
+      font-size: 0.96rem;
+      line-height: 1.62;
+    }
+    .faq-ans a { color: var(--coral-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* =====================================================================
+       PANORAMIC ILLUSTRATED MEADOW CTA & FOOTER (1:1 Brainrot Finale)
+       ===================================================================== */
+    .final {
+      position: relative;
+      background: linear-gradient(180deg, #9EDCFF 0%, #D9F2FF 62%, #4A9F51 100%);
+      padding-top: 86px;
+      overflow: hidden;
+      text-align: center;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 760px;
+    }
+    .final .hero-clouds .cloud { opacity: 0.5; }
+    .final .hero-clouds .c1 { top: 205px; }
+    .final .hero-clouds .c2 { top: 255px; }
+    .final-head { position: relative; z-index: 4; padding-inline: 20px; }
+    .final h2 {
+      font-size: clamp(2.25rem, 5vw, 4.25rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .final-sub { font-size: 1.12rem; color: var(--ink-2); font-weight: 500; margin-bottom: 26px; }
+    .final-scene {
+      position: relative;
+      height: 310px;
+      margin-top: 32px;
+      background: transparent;
+    }
+    .final-hill-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .final-mascots {
+      position: relative;
+      z-index: 3;
+      max-width: 1040px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 0 24px 30px;
+    }
+    .fm {
+      width: clamp(115px, 15vw, 185px);
+      height: auto;
+      filter: drop-shadow(0 12px 14px rgba(18, 56, 26, 0.24));
+    }
+    .fm.fm-2 { width: clamp(135px, 18vw, 225px); transform: translateY(-10px); }
+    .fm.fm-3 { width: clamp(120px, 15vw, 190px); }
+
+    .foot {
+      position: relative;
+      z-index: 4;
+      background: #4A9F51;
+      padding: 18px 20px 36px;
+      color: #F0FDF4;
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .foot-links a { opacity: 0.92; transition: opacity 0.15s ease; }
+    .foot-links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    .foot-wordmark {
+      font-size: clamp(3.2rem, 12vw, 9.6rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.85;
+      color: rgba(255, 255, 255, 0.22);
+      user-select: none;
+      margin: 8px 0 18px;
+    }
+    .foot-copy { font-size: 0.84rem; font-weight: 600; opacity: 0.88; }
+    .foot-copy a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* =====================================================================
+       NATIVE <dialog> INTERACTIVE 60s SOS BREATHING PREVIEW
+       ===================================================================== */
+    dialog#sos-dialog {
+      border: 0;
+      border-radius: 30px;
+      padding: 0;
+      width: min(440px, calc(100vw - 28px));
+      margin: auto;
+      background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.34);
+      overflow: hidden;
+    }
+    dialog#sos-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(6px);
+    }
+    .dlg-body { padding: 26px 24px 24px; text-align: center; }
+    .dlg-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .dlg-tag { background: #CCFBF1; color: #0F766E; font-size: 0.76rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; }
+    .dlg-close {
+      width: 34px; height: 34px; border-radius: 50%; background: #F3F4F6; color: var(--ink);
+      font-size: 1.1rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .dlg-orb {
+      width: 144px; height: 144px; margin: 12px auto 14px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 93, 106, 0.18), rgba(45, 212, 191, 0.12));
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 4s ease-in-out;
+    }
+    .dlg-orb.inhale { transform: scale(1.18); transition-duration: 3.6s; }
+    .dlg-orb.exhale { transform: scale(0.88); transition-duration: 5.5s; }
+    .dlg-phase { font-size: 1.6rem; font-weight: 900; color: #134E4A; letter-spacing: -0.02em; }
+    .dlg-sub { font-size: 0.9rem; color: #0F766E; font-weight: 600; margin-bottom: 16px; }
+    .dlg-dua {
+      background: #fff; border: 1px solid #E5E7EB; border-radius: 18px; padding: 14px 16px; margin-bottom: 16px;
+      box-shadow: 0 4px 0 var(--line);
+    }
+    .dlg-dua .ar { font-family: var(--arabic); font-size: 1.45rem; line-height: 1.75; color: var(--ink); }
+    .dlg-dua .tr { font-size: 0.86rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+
+    /* =====================================================================
+       MOBILE STICKY BOTTOM CTA BAR (1:1 Brainrot Mobile Conversion Bar)
+       ===================================================================== */
+    .mob-bar {
+      display: none;
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 32px rgba(33, 28, 40, 0.2);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transform: translateY(160%);
+      transition: transform 0.35s cubic-bezier(0.2, 1.2, 0.4, 1);
+    }
+    .mob-bar.show { transform: translateY(0); }
+    .mob-bar-l { display: flex; align-items: center; gap: 10px; }
+    .mob-bar-l img { width: 38px; height: 38px; border-radius: 10px; }
+    .mob-bar-l strong { font-size: 0.95rem; font-weight: 800; display: block; line-height: 1.1; }
+    .mob-bar-l span { font-size: 0.74rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .mob-bar-cta {
+      background: var(--coral); color: #fff; font-weight: 800; font-size: 0.86rem;
+      padding: 10px 15px; border-radius: 13px; box-shadow: 0 3px 0 var(--coral-dark); white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 1080px) {
+      .note { display: none; }
+      .st-card { width: 220px; left: 20px; padding: 13px 14px; }
+      .vault-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .phones-grid { grid-template-columns: 1fr; max-width: 340px; gap: 32px; }
+      .phone-col.mid { transform: none; }
+      .meadow::before { top: 120px; border-radius: 50% 50% 0 0 / 32px 32px 0 0; }
+      .compare-grid, .steps-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .plan.best { transform: none; }
+      .st-card { display: none; }
+      .nf { width: 175px; padding: 9px 10px; }
+      .nf1 { left: 8%; top: 28%; }
+      .nf2 { left: 50%; top: 32%; }
+      .nf3 { left: 5%; top: 48%; }
+      .nf4 { left: 52%; top: 47%; }
+      .nf5 { left: 46%; top: 61%; }
+      .nf6 { left: 6%; top: 65%; }
+      .nf7 { display: none; }
+    }
     @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; padding: 28px 22px; }
-      h1 { font-size: 30px; }
-      .grid { grid-template-columns: 1fr; }
+      .mob-bar { display: flex; }
+      .nav { gap: 8px; }
+      .brand { font-size: 1.1rem; gap: 8px; }
+      .brand-icon { width: 32px; height: 32px; }
+      .nav-actions { gap: 6px; }
+      .nav-signin { font-size: 0.84rem; padding: 7px 9px; }
+      .nav-actions .btn-pill { font-size: 0.84rem; padding: 9px 14px; }
+      .hero h1 { font-size: clamp(2.25rem, 9vw, 3.1rem); }
+      .hstage { height: 420px; margin-top: 26px; }
+      .hphone { width: 286px; }
+      .story { height: 290vh; }
+      .story-world { border-radius: 28px; height: 84svh; }
+      .vault-grid { grid-template-columns: 1fr; }
+      .final-mascots .fm-4 { display: none; }
+      .foot { padding-bottom: 92px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cloud, .note, .sos-ring { animation: none !important; }
+      .story { height: auto; }
+      .stage { position: relative; height: auto; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="./index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 21s-7-4.6-9.2-8.7C1 8.8 3.2 5 6.8 5c2 0 3.7 1.1 5.2 2.8C13.5 6.1 15.2 5 17.2 5 20.8 5 23 8.8 21.2 12.3 19 16.4 12 21 12 21Z" fill="#fff"/>
-          </svg>
-        </span>
-        <span>CleanHeart</span>
-      </a>
-      <nav>
-        <a href="./support.html">Support</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./terms.html">Terms &amp; EULA</a>
-      </nav>
-    </header>
 
-    <section class="hero">
-      <div>
-        <span class="badge">Faith-Centered Recovery Companion</span>
-        <h1>Break free from temptation. Guard your heart.</h1>
-        <p>CleanHeart helps Muslims build lasting discipline with a calm streak journey, 1-tap SOS breathing &amp; du'a rescue, daily Qur'an reflections, Heart AI support, and an anonymous brotherhood.</p>
-        <div class="links">
-          <a class="btn" href="./support.html">Support &amp; Help</a>
-          <a class="btn btn-ghost" href="./privacy.html">Privacy Policy</a>
-          <a class="btn btn-ghost" href="./terms.html">Terms &amp; EULA</a>
+  <!-- ===================================================================
+       HERO + NAVIGATION (Brainrot Airy Sky-to-Cream Silhouette)
+       =================================================================== -->
+  <header class="hero">
+    <div class="hero-clouds" aria-hidden="true">
+      <svg class="cloud c1" viewBox="0 0 220 90" fill="#fff"><path d="M40 76h136a24 24 0 0 0 4-47.6A38 38 0 0 0 107 14a32 32 0 0 0-56 18.5A22 22 0 0 0 40 76Z"/></svg>
+      <svg class="cloud c2" viewBox="0 0 220 90" fill="#fff"><path d="M40 76h136a24 24 0 0 0 4-47.6A38 38 0 0 0 107 14a32 32 0 0 0-56 18.5A22 22 0 0 0 40 76Z"/></svg>
+      <svg class="cloud c3" viewBox="0 0 220 90" fill="#fff"><path d="M40 76h136a24 24 0 0 0 4-47.6A38 38 0 0 0 107 14a32 32 0 0 0-56 18.5A22 22 0 0 0 40 76Z"/></svg>
+    </div>
+
+    <div class="inner">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="./index.html">
+          <img class="brand-icon" src="./assets/ui/icon.webp" alt="" width="36" height="36" />
+          <span>CleanHeart</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#how-it-works">How it works</a>
+          <a href="#worlds">14 Worlds</a>
+          <a href="#privacy-vault">Privacy</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="nav-actions">
+          <a class="nav-signin" href="./account.html">Sign in</a>
+          <a class="btn-pill" href="./setup.html">Try for free</a>
+        </div>
+      </nav>
+
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> Built for Muslims &middot; 100% Private</div>
+        <h1>Help your heart heal from temptation</h1>
+        <p class="lead">CleanHeart blocks explicit sites on-device, calms late-night urges in 60 seconds, and anchors your streak in the Qur&rsquo;an.</p>
+
+        <div class="hero-ctas">
+          <a class="btn-store" href="https://apps.apple.com/app/id6799870323" target="_blank" rel="noopener noreferrer" aria-label="Download CleanHeart on the App Store">
+            <svg width="24" height="28" viewBox="0 0 24 29" fill="currentColor" aria-hidden="true">
+              <path d="M19.66 15.23c-.03-3.16 2.58-4.69 2.7-4.76-1.48-2.16-3.77-2.45-4.58-2.48-1.93-.2-3.8 1.15-4.78 1.15-.99 0-2.51-1.13-4.14-1.1-2.12.03-4.08 1.24-5.17 3.15-2.22 3.85-.57 9.54 1.58 12.66 1.06 1.53 2.31 3.24 3.96 3.18 1.6-.07 2.2-1.03 4.13-1.03 1.92 0 2.47 1.03 4.15.99 1.72-.03 2.8-1.55 3.84-3.09 1.23-1.78 1.73-3.51 1.75-3.6-.04-.02-3.41-1.31-3.44-5.07ZM16.53 5.95c.87-1.06 1.46-2.52 1.3-3.99-1.26.05-2.8.84-3.7 1.89-.8.93-1.51 2.42-1.32 3.85 1.41.11 2.85-.71 3.72-1.75Z"/>
+            </svg>
+            <span>
+              <span class="st-small">Download on the</span>
+              <span class="st-big">App Store</span>
+            </span>
+          </a>
+
+          <a class="btn-coral" href="./setup.html">
+            Take 60-sec Heart Check
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <p class="hero-micro">On-device Apple Screen Time shield &middot; Zero browsing logs &middot; Cancel anytime</p>
+      </div>
+
+      <!-- Emerging Interactive Hero iPhone + Left/Right Floating iOS Notifications -->
+      <div class="hstage">
+        <!-- Left Floating Interactive Notification -->
+        <aside class="note l" aria-label="Interactive urge check-in preview">
+          <div class="note-hdr">
+            <span class="note-app">
+              <img src="./assets/ui/mascot-avatar.webp" alt="" width="20" height="20" />
+              YOUR HEART
+            </span>
+            <span>now</span>
+          </div>
+          <p class="note-body" id="heroNoteText">Hey. Do you really want to trade your peace for 5 minutes?</p>
+          <div class="note-actions">
+            <button type="button" class="note-btn-y" id="protectStreakBtn">Nah, protect my streak</button>
+            <button type="button" class="note-btn-n" commandfor="sos-dialog" command="show-modal" data-open-sos>I need 60s SOS right now</button>
+          </div>
+        </aside>
+
+        <!-- Center Emerging iPhone 15 Pro -->
+        <div class="hphone" role="img" aria-label="CleanHeart iPhone app home screen showing a 14-day streak, waving Heart mascot, Daily check-in, and Today's Qur'an">
+          <div class="hphone-screen">
+            <picture>
+              <source type="image/avif" srcset="./assets/ui/scenery-olive.avif" />
+              <img class="hphone-bg" src="./assets/ui/scenery-olive.webp" alt="" width="318" height="610" fetchpriority="high" loading="eager" />
+            </picture>
+            <div class="hphone-top">
+              <span>9:41</span>
+              <div class="island" aria-hidden="true"></div>
+              <span>5G</span>
+            </div>
+            <div class="hphone-hdr">
+              <span class="hphone-greet">Good morning</span>
+              <span class="hphone-flame">
+                <img src="./assets/ui/sticker-flame.webp" alt="" width="18" height="18" />
+                <span id="heroFlameNum">14</span>
+              </span>
+            </div>
+            <img class="hphone-mascot" id="heroMascot" src="./assets/mascots/mascot-waving.svg" alt="" width="148" height="122" fetchpriority="high" loading="eager" />
+            <div class="hphone-counter">
+              <span class="hphone-num" id="heroStreakNum">14</span>
+              <span class="hphone-unit">Days Clean</span>
+            </div>
+            <div class="hphone-prog-wrap">
+              <div class="hphone-prog"><div class="hphone-prog-fill" id="heroProgFill"></div></div>
+              <div class="hphone-meta"><span id="heroPctLabel">47% to 30 days</span> &middot; Next day in <span id="heroClock">14:22:08</span></div>
+            </div>
+            <div class="hphone-tiles">
+              <div class="hphone-tile">
+                <img src="./assets/ui/sticker-checkin.webp" alt="" width="32" height="32" />
+                <span>Daily<br/>check-in</span>
+              </div>
+              <div class="hphone-tile">
+                <img src="./assets/ui/sticker-quran.webp" alt="" width="32" height="32" />
+                <span>Today&rsquo;s<br/>Qur&rsquo;an</span>
+              </div>
+            </div>
+            <div class="hphone-verse">
+              <div class="ar" lang="ar" dir="rtl">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+              <div class="en">Indeed, with hardship [will be] ease. &mdash; 94:6</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Floating Weekly Shield Report -->
+        <aside class="note r" aria-label="Weekly protection report preview">
+          <div class="note-hdr">
+            <span class="note-app">
+              <span class="note-ico" aria-hidden="true">✓</span>
+              CLEANHEART SHIELD
+            </span>
+            <span>Mon 9:00</span>
+          </div>
+          <div class="note-title">Weekly Report Ready</div>
+          <p class="note-body">0 explicit sites reached. Relapse risk is <strong>Low</strong> and your morning Qur&rsquo;an streak is 14 days strong.</p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         HONEST ARCHITECTURE & TRUST STRIP (Zero fake logos or made-up stats)
+         =================================================================== -->
+    <section class="trust-strip" aria-label="Core privacy and faith guarantees">
+      <div class="inner">
+        <div class="trust-label">Engineered for dignity, privacy, and lasting discipline</div>
+        <div class="trust-grid">
+          <span class="trust-chip green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Apple Screen Time Shield
+          </span>
+          <span class="trust-chip green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Zero Browsing Logs
+          </span>
+          <span class="trust-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            All 114 Surahs &middot; Alafasy Audio
+          </span>
+          <span class="trust-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            24/7 Heart AI Companion
+          </span>
+          <span class="trust-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            100% Anonymous Brotherhood
+          </span>
         </div>
       </div>
+    </section>
 
-      <div class="mascot-stage" aria-hidden="true">
-        <svg width="150" height="150" viewBox="0 0 700 700">
-          <g fill="none" stroke="#3B1D1B" stroke-width="26" stroke-linecap="round">
-            <path d="M312 436 V542" />
-            <path d="M388 436 V542" />
-          </g>
-          <path d="M350 136 C324 92 286 73 242 73 C178 73 136 128 136 208 C136 318 232 398 350 458 C468 398 564 318 564 208 C564 128 522 73 458 73 C414 73 376 92 350 136 Z" fill="#FD5462" stroke="#B8172F" stroke-width="10"/>
-          <ellipse cx="222" cy="142" rx="28" ry="22" fill="#FFFFFF" transform="rotate(-20 222 142)"/>
-          <ellipse cx="268" cy="242" rx="20" ry="30" fill="#1B0605"/>
-          <ellipse cx="432" cy="242" rx="20" ry="30" fill="#1B0605"/>
-          <ellipse cx="274" cy="229" rx="7" ry="10" fill="#FFFFFF"/>
-          <ellipse cx="438" cy="229" rx="7" ry="10" fill="#FFFFFF"/>
-          <path d="M322 315 Q350 342 378 315" fill="none" stroke="#1B0605" stroke-width="14" stroke-linecap="round"/>
+    <!-- ===================================================================
+         SHOWSTOPPER: 3-ACT STICKY SCROLL STORY (1:1 Brainrot World Card)
+         =================================================================== -->
+    <section class="story" id="story" aria-labelledby="storyH2">
+      <div class="stage">
+        <div class="story-world" id="storyWorld">
+          <div class="sky-dim" id="skyDim" aria-hidden="true"></div>
+          <div class="sky-dawn" id="skyDawn" aria-hidden="true"></div>
+
+          <!-- Drifting clouds inside story -->
+          <div class="hero-clouds" aria-hidden="true">
+            <svg class="cloud c1" viewBox="0 0 220 90" fill="#fff"><path d="M40 76h136a24 24 0 0 0 4-47.6A38 38 0 0 0 107 14a32 32 0 0 0-56 18.5A22 22 0 0 0 40 76Z"/></svg>
+            <svg class="cloud c2" viewBox="0 0 220 90" fill="#fff"><path d="M40 76h136a24 24 0 0 0 4-47.6A38 38 0 0 0 107 14a32 32 0 0 0-56 18.5A22 22 0 0 0 40 76Z"/></svg>
+          </div>
+
+          <!-- Rolling Meadow SVG (Healthy Green -> Wilted Gray Crossfade) -->
+          <div class="story-hills" aria-hidden="true">
+            <svg viewBox="0 0 1200 320" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="gMeadow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#71C678"/>
+                  <stop offset="100%" stop-color="#4A9F51"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 95 Q300 22 600 72 T1200 68 L1200 320 L0 320 Z" fill="#8CD792" opacity="0.55"/>
+              <path d="M0 118 Q600 18 1200 118 L1200 320 L0 320 Z" fill="url(#gMeadow)"/>
+              <!-- Little yellow & cream flowers -->
+              <g fill="#FDE047">
+                <circle cx="170" cy="182" r="7"/><circle cx="230" cy="235" r="6"/>
+                <circle cx="980" cy="176" r="7"/><circle cx="1045" cy="222" r="6"/>
+              </g>
+              <g fill="#FFFBEB">
+                <circle cx="290" cy="168" r="5"/><circle cx="910" cy="212" r="5"/>
+              </g>
+            </svg>
+            <div class="hills-rot" id="hillsRot">
+              <svg viewBox="0 0 1200 320" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="gRot" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#A9AAB2"/>
+                    <stop offset="100%" stop-color="#787982"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 95 Q300 22 600 72 T1200 68 L1200 320 L0 320 Z" fill="#B5B6BE" opacity="0.7"/>
+                <path d="M0 118 Q600 18 1200 118 L1200 320 L0 320 Z" fill="url(#gRot)"/>
+                <!-- Wilted gray twigs -->
+                <g stroke="#5F6169" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.75">
+                  <path d="M160 198 Q174 166 196 164 M176 178 L155 156"/>
+                  <path d="M980 202 Q996 158 1028 158 M998 176 L976 150"/>
+                  <path d="M250 245 Q265 215 288 214"/>
+                  <path d="M890 240 Q905 214 930 218"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Dynamic Story Headline -->
+          <div class="story-caption">
+            <h2 id="storyH2">This is your heart</h2>
+            <p id="storySub">Now watch what one late-night relapse loop does to it.</p>
+          </div>
+
+          <!-- Left Floating Clarity Widget -->
+          <div class="st-card" aria-hidden="true">
+            <div class="st-top">
+              <span class="st-kicker">Heart Clarity</span>
+              <span class="st-pill">EXAMPLE</span>
+            </div>
+            <div class="st-avg-val" id="stAvg">94% Clear</div>
+            <div class="st-delta" id="stDelta">
+              <span class="st-delta-arrow" id="stArrow">↑</span>
+              <span id="stDtx">Steady focus &amp; calm in Salah</span>
+            </div>
+            <div class="st-chart">
+              <div class="st-avg-line" id="stAvgLine"></div>
+              <div class="st-col"><div class="st-bar" data-idx="0"><div class="st-seg-a"></div><div class="st-seg-b"></div><div class="st-seg-c"></div></div><span class="st-day">M</span></div>
+              <div class="st-col"><div class="st-bar" data-idx="1"><div class="st-seg-a"></div><div class="st-seg-b"></div><div class="st-seg-c"></div></div><span class="st-day">T</span></div>
+              <div class="st-col"><div class="st-bar" data-idx="2"><div class="st-seg-a"></div><div class="st-seg-b"></div><div class="st-seg-c"></div></div><span class="st-day">W</span></div>
+              <div class="st-col"><div class="st-bar" data-idx="3"><div class="st-seg-a"></div><div class="st-seg-b"></div><div class="st-seg-c"></div></div><span class="st-day">T</span></div>
+              <div class="st-col"><div class="st-bar" data-idx="4"><div class="st-seg-a"></div><div class="st-seg-b"></div><div class="st-seg-c"></div></div><span class="st-day">F</span></div>
+              <div class="st-col"><div class="st-bar" data-idx="5"><div class="st-seg-a"></div><div class="st-seg-b"></div><div class="st-seg-c"></div></div><span class="st-day">S</span></div>
+              <div class="st-col"><div class="st-bar" data-idx="6"><div class="st-seg-a"></div><div class="st-seg-b"></div><div class="st-seg-c"></div></div><span class="st-day">S</span></div>
+            </div>
+            <div class="st-legend">
+              <span><i style="background:#4A9F51"></i>Peace</span>
+              <span><i style="background:#FD5D6A"></i>Focus</span>
+              <span><i style="background:#F5A63B"></i>Energy</span>
+            </div>
+          </div>
+
+          <!-- Temptation & Shame Notification Swarm (pops in at mid-scroll valley) -->
+          <div class="swarm" id="swarm" aria-hidden="true">
+            <div class="nf nf1"><div class="nf-h"><span><i class="nf-tag" style="background:#111827"></i>EXPLORE FEED</span><span>2:14 AM</span></div><div class="nf-t">Just one quick scroll</div><div class="nf-b">One algorithm rabbit hole while everyone is asleep</div></div>
+            <div class="nf nf2"><div class="nf-h"><span><i class="nf-tag" style="background:#EF4444"></i>SHAME LOOP</span><span>now</span></div><div class="nf-t">Why did I do it again?</div><div class="nf-b">Heavy chest, broken promise, starting back at zero</div></div>
+            <div class="nf nf3"><div class="nf-h"><span><i class="nf-tag" style="background:#6366F1"></i>BRAIN FOG</span><span>8:05 AM</span></div><div class="nf-t">Zero energy all morning</div><div class="nf-b">Can&rsquo;t concentrate on work, study, or family</div></div>
+            <div class="nf nf4"><div class="nf-h"><span><i class="nf-tag" style="background:#F59E0B"></i>FAJR</span><span>missed</span></div><div class="nf-t">Too drained to stand up</div><div class="nf-b">Feeling distant from prayer and the Qur&rsquo;an</div></div>
+            <div class="nf nf5"><div class="nf-h"><span><i class="nf-tag" style="background:#EC4899"></i>DOPAMINE CRASH</span><span>2m ago</span></div><div class="nf-t">Numb &amp; restless</div><div class="nf-b">Chasing relief that leaves you emptier every time</div></div>
+            <div class="nf nf6"><div class="nf-h"><span><i class="nf-tag" style="background:#64748B"></i>ISOLATION</span><span>now</span></div><div class="nf-t">Fighting in total silence</div><div class="nf-b">Nobody you know understands this battle</div></div>
+            <div class="nf nf7"><div class="nf-h"><span><i class="nf-tag" style="background:#0F172A"></i>WILLPOWER</span><span>failed</span></div><div class="nf-t">Promises aren&rsquo;t a shield</div><div class="nf-b">One weak moment beats a week of good intentions</div></div>
+          </div>
+
+          <!-- Center Animated CleanHeart SVG Mascots (Crossfade cleanly across 3 acts) -->
+          <div class="story-mascot-wrap" aria-hidden="true">
+            <img class="story-mascot active" id="mWave" src="./assets/mascots/mascot-waving.svg" alt="" width="290" height="240" />
+            <img class="story-mascot" id="mSad" src="./assets/mascots/mascot-sad.svg" alt="" width="290" height="240" loading="lazy" />
+            <img class="story-mascot" id="mWin" src="./assets/mascots/mascot-celebration.svg" alt="" width="290" height="240" loading="lazy" />
+          </div>
+
+          <!-- Bottom Stroked Counter + Bar + Accessible Phase Buttons -->
+          <div class="story-meter">
+            <div class="story-pct" id="storyPct">100%</div>
+            <div class="story-bar-track"><div class="story-bar-fill" id="storyBar"></div></div>
+            <div class="story-pills" role="tablist" aria-label="Story chapters">
+              <button type="button" class="story-pill active" data-story-jump="0.06">Start</button>
+              <button type="button" class="story-pill" data-story-jump="0.50">The Loop</button>
+              <button type="button" class="story-pill" data-story-jump="0.92">With CleanHeart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FEATURE BAND 1: CURVED MEADOW + 3 LIVE INTERACTIVE iPHONES
+         =================================================================== -->
+    <section class="band" id="how-it-works" aria-labelledby="band1H2">
+      <div class="band-head">
+        <h2 id="band1H2">A shield between you and temptation</h2>
+        <p>Every time an urge hits, CleanHeart meets you in under 3 seconds &mdash; before willpower ever has to fight alone.</p>
+      </div>
+
+      <div class="meadow">
+        <div class="phones-grid">
+          <!-- Phone 1: 1-Tap SOS Rescue -->
+          <div class="phone-col">
+            <div class="mphone">
+              <div class="mscreen sc-sos">
+                <div class="mbar"><span>9:41</span><div class="misland"></div><span>5G</span></div>
+                <div class="sos-pill-row">
+                  <span class="sos-chip">Physiological Sigh</span>
+                  <span style="font-size:10px;font-weight:800;color:#0F766E;">60s Rescue</span>
+                </div>
+                <div class="sos-heart-stage">
+                  <div class="sos-ring" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                      <path d="M60 32 C54 20 42 16 32 16 C18 16 10 29 10 47 C10 73 34 92 60 105 C86 92 110 73 110 47 C110 29 102 16 88 16 C78 16 66 20 60 32 Z" fill="#FD5D6A" stroke="#B8172F" stroke-width="4"/>
+                      <ellipse cx="32" cy="34" rx="8" ry="5" fill="#fff" opacity="0.8" transform="rotate(-24 32 34)"/>
+                      <path d="M36 55 Q43 60 50 55" fill="none" stroke="#2D1214" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M70 55 Q77 60 84 55" fill="none" stroke="#2D1214" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M53 69 Q60 75 67 69" fill="none" stroke="#2D1214" stroke-width="3.6" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="sos-cue" id="miniBreathCue">Exhale</div>
+                  <div class="sos-sub" id="miniBreathSub">Long, steady breath out &middot; 6s</div>
+                </div>
+                <div class="sos-dua">
+                  <div class="sos-dua-top">
+                    <span>Protection Du&rsquo;a</span>
+                    <span class="sos-dua-badge">✓ Urge Passing</span>
+                  </div>
+                  <div class="sos-ar" lang="ar" dir="rtl">اللَّهُمَّ طَهِّرْ قَلْبِي وَحَصِّنْ فَرْجِي</div>
+                  <div class="sos-tr">&ldquo;O Allah, purify my heart and guard my chastity.&rdquo;</div>
+                  <button type="button" class="sos-ameen" id="miniAmeenBtn">✓ Ameen</button>
+                </div>
+              </div>
+            </div>
+            <div class="phone-cap">
+              <strong>1-Tap SOS Rescue</strong>
+              <span>Guided breathing &amp; protection du&rsquo;a calm surges in 60 seconds.</span>
+            </div>
+          </div>
+
+          <!-- Phone 2 (Elevated Center): On-Device Content Blocker -->
+          <div class="phone-col mid">
+            <div class="mphone">
+              <div class="mscreen sc-block">
+                <div class="mbar"><span>9:41</span><div class="misland"></div><span>5G</span></div>
+                <span class="blk-badge" id="blkStatusBadge">✓ Protection Active</span>
+                <div class="blk-h" id="blkHeading">All explicit websites are now blocked.</div>
+                <div class="blk-p">Protected at the system level. No willpower required.</div>
+                <div class="blk-shield-wrap">
+                  <svg class="blk-shield" id="blkShieldSvg" viewBox="0 0 88 98" fill="none" aria-hidden="true">
+                    <path d="M44 6 10 20v24c0 24.5 14.5 41.2 34 48 19.5-6.8 34-23.5 34-48V20L44 6Z" fill="#86EFAC" stroke="#3F3A36" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="m30 49 10 10 19-20" stroke="#15803D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="blk-tag t1">Zero Logs</span>
+                  <span class="blk-tag t2">Face ID Lock</span>
+                </div>
+                <div>
+                  <div class="blk-toggle-card">
+                    <div class="blk-row">
+                      <div>
+                        <strong>On-Device Web Filter</strong>
+                        <small id="blkSwitchSub">Apple Screen Time &middot; ON</small>
+                      </div>
+                      <button type="button" class="ios-switch" id="blkSwitchBtn" aria-pressed="true" aria-label="Toggle preview web filter"><span></span></button>
+                    </div>
+                  </div>
+                  <div class="blk-mini-grid">
+                    <div class="blk-mini"><b>All Browsers</b><span>Safari &amp; private tabs</span></div>
+                    <div class="blk-mini"><b>Zero History</b><span>Stays on iPhone</span></div>
+                  </div>
+                </div>
+                <div class="blk-cta" id="blkCtaLabel">Protected at System Level</div>
+              </div>
+            </div>
+            <div class="phone-cap">
+              <strong>Apple Screen Time Shield</strong>
+              <span>Blocks explicit sites locally across Safari &amp; private tabs with zero logs.</span>
+            </div>
+          </div>
+
+          <!-- Phone 3: 24/7 Heart AI Companion -->
+          <div class="phone-col">
+            <div class="mphone">
+              <div class="mscreen sc-chat">
+                <div class="mbar" style="background:#fff;margin:0 -12px;padding:10px 24px 4px;"><span>9:41</span><div class="misland"></div><span>5G</span></div>
+                <div class="chat-hdr">
+                  <img src="./assets/ui/mascot-avatar.webp" alt="" width="28" height="28" />
+                  <div>
+                    <strong>Heart Companion</strong>
+                    <small>● Always awake for you</small>
+                  </div>
+                </div>
+                <div class="chat-quote">&ldquo;Hey &mdash; do you really want to trade your peace for 5 minutes?&rdquo;</div>
+                <div class="chat-msgs">
+                  <div class="msg u">Late at night and feeling a strong urge. I don&rsquo;t want to lose my 14-day streak.</div>
+                  <div class="msg ai">
+                    You did the hardest part by pausing here. Urges crest and fade in minutes:
+                    <ol>
+                      <li>Put your phone face down 60s</li>
+                      <li>Go make fresh wudu right now</li>
+                      <li>Pray 2 calm rak&rsquo;ahs before sleep</li>
+                    </ol>
+                  </div>
+                  <div class="msg u">Just made wudu &mdash; already feeling calmer.</div>
+                </div>
+                <div class="chat-input">
+                  <span>Ask Heart anything...</span>
+                  <span class="chat-send" aria-hidden="true">↑</span>
+                </div>
+              </div>
+            </div>
+            <div class="phone-cap">
+              <strong>24/7 Heart Companion</strong>
+              <span>Someone faith-aligned to talk to at 2 AM when nobody else is awake.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FEATURE BAND 2: DAILY QUR'AN, INTERACTIVE 14 WORLDS & BROTHERHOOD
+         =================================================================== -->
+    <section class="band" id="worlds" aria-labelledby="band2H2">
+      <div class="band-head">
+        <h2 id="band2H2">Unlock 14 new worlds as your streak grows</h2>
+        <p>Win the morning with Qur&rsquo;an, lean on an anonymous brotherhood, and watch your world transform from Day 1 to Day 365.</p>
+      </div>
+
+      <div class="meadow night">
+        <div class="phones-grid">
+          <!-- Phone 4: Daily Qur'an -->
+          <div class="phone-col">
+            <div class="mphone">
+              <div class="mscreen sc-quran">
+                <div class="mbar"><span>9:41</span><div class="misland"></div><span>5G</span></div>
+                <span class="q-reciter"><span class="q-dot"></span> Mishary Alafasy &middot; All 114 Surahs</span>
+                <div class="q-card">
+                  <span class="q-ref">Ash-Sharh 94:5&ndash;6</span>
+                  <div class="q-ar" lang="ar" dir="rtl">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+                  <div class="q-en">For indeed, with hardship [will be] ease.</div>
+                </div>
+                <div class="q-card">
+                  <span class="q-ref">Ar-Ra&rsquo;d 13:28</span>
+                  <div class="q-ar" lang="ar" dir="rtl">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+                  <div class="q-en">Unquestionably, by the remembrance of Allah hearts are assured.</div>
+                </div>
+                <div class="blk-cta">Complete Today&rsquo;s Reading</div>
+              </div>
+            </div>
+            <div class="phone-cap">
+              <strong>Daily Qur&rsquo;an &amp; Audio</strong>
+              <span>Crisp Uthmani script, full audio recitation, and heart reflections.</span>
+            </div>
+          </div>
+
+          <!-- Phone 5 (Elevated Center): Interactive Day & Night Milestone Worlds -->
+          <div class="phone-col mid">
+            <div class="mphone">
+              <div class="mscreen sc-world">
+                <picture id="worldBgPic">
+                  <source type="image/avif" id="worldBgAvif" srcset="./assets/ui/scenery-lantern.avif" />
+                  <img class="sc-world-bg" id="worldBgImg" src="./assets/ui/scenery-lantern.webp" alt="" width="288" height="550" loading="lazy" />
+                </picture>
+                <div class="sc-world-inner">
+                  <div class="mbar" style="color:#fff;"><span>9:41</span><div class="misland"></div><span>5G</span></div>
+                  <div style="text-align:center;margin-top:8px;">
+                    <div id="wGreeting" style="font-size:13px;font-weight:800;opacity:0.95;">Good evening</div>
+                    <img src="./assets/mascots/mascot-waving.svg" alt="" width="116" height="96" style="margin:6px auto -8px;filter:drop-shadow(0 8px 10px rgba(0,0,0,0.3));" loading="lazy" />
+                    <div style="margin-top:4px;">
+                      <span class="hphone-num" id="wDayNum" style="font-size:46px;">30</span>
+                      <span class="hphone-unit">Days Clean</span>
+                    </div>
+                  </div>
+                  <div class="w-badge-card">
+                    <img id="wArtImg" src="./assets/worlds/day30.webp" alt="Breakthrough milestone artwork" width="54" height="54" loading="lazy" />
+                    <div>
+                      <div class="wk" id="wTier">Chapter II &middot; Resolve</div>
+                      <strong id="wTitle">Breakthrough</strong>
+                      <span id="wSub">Parting Storm &amp; Crescent</span>
+                    </div>
+                  </div>
+                  <div class="w-verse-box" id="wVerse">&ldquo;Whoever is mindful of Allah, He will make for them a way out.&rdquo; (65:2)</div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-cap">
+              <strong>14 Unlockable Worlds</strong>
+              <span>Tap a milestone below to preview the live Day &amp; Night worlds.</span>
+            </div>
+          </div>
+
+          <!-- Phone 6: Anonymous Brotherhood -->
+          <div class="phone-col">
+            <div class="mphone">
+              <div class="mscreen sc-comm">
+                <div class="mbar"><span>9:41</span><div class="misland"></div><span>5G</span></div>
+                <span class="comm-pill">✓ 100% Anonymous</span>
+                <div class="comm-post">
+                  <div class="comm-top">
+                    <span class="comm-av" style="background:#FEE2E2;color:#B91C1C;">B4</span>
+                    <div><span class="comm-name">Brother 4182</span><span class="comm-streak">🔥 14d</span></div>
+                  </div>
+                  <p class="comm-txt">First time crossing 14 days in two years. Leaving my phone outside the bedroom and praying Fajr on time changed everything.</p>
+                  <div class="comm-foot">
+                    <button type="button" class="dua-btn" data-dua="62">🤲 <span>62</span> Du&rsquo;as</button>
+                  </div>
+                </div>
+                <div class="comm-post">
+                  <div class="comm-top">
+                    <span class="comm-av" style="background:#DBEAFE;color:#1D4ED8;">B7</span>
+                    <div><span class="comm-name">Brother 7731</span><span class="comm-streak">🔥 27d</span></div>
+                  </div>
+                  <p class="comm-txt">Heavy urge after a stressful night at work. Opened SOS breathing, made fresh wudu, went straight to sleep. Alhamdulillah woke up clean.</p>
+                  <div class="comm-foot">
+                    <button type="button" class="dua-btn" data-dua="41">🤲 <span>41</span> Du&rsquo;as</button>
+                  </div>
+                </div>
+                <div style="text-align:center;font-size:10px;font-weight:700;color:var(--muted);">Zero real names &middot; 24/7 moderated</div>
+              </div>
+            </div>
+            <div class="phone-cap">
+              <strong>Anonymous Brotherhood</strong>
+              <span>Share struggles and receive real du&rsquo;as without ever revealing your identity.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive World Switcher Pills -->
+        <div class="world-switcher" role="tablist" aria-label="Preview milestone worlds">
+          <button type="button" class="w-pill" data-world="day01">Day 1 &middot; First Dawn</button>
+          <button type="button" class="w-pill" data-world="day07">Day 7 &middot; Rooted</button>
+          <button type="button" class="w-pill active" data-world="day30">Day 30 &middot; Breakthrough</button>
+          <button type="button" class="w-pill" data-world="day90">Day 90 &middot; Unburdened</button>
+          <button type="button" class="w-pill" data-world="day365">Day 365 &middot; Victorious</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ALL 14 MILESTONE WORLDS GALLERY
+         =================================================================== -->
+    <section class="worlds-strip" aria-labelledby="galleryH2">
+      <div class="band-head" style="margin-bottom:26px;">
+        <h2 id="galleryH2" style="font-size:clamp(1.65rem,3vw,2.35rem);">Your 365-day spiritual roadmap</h2>
+        <p>Hand-painted milestone art unlocked as your clean streak deepens &mdash; swipe across all 14 chapters.</p>
+      </div>
+      <div class="worlds-rail" aria-label="All 14 CleanHeart milestones">
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day01.avif"/><img src="./assets/worlds/day01.webp" alt="Day 1 First Dawn" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 1</div><h3>First Dawn</h3><p>Sunlit Dawn Ridge</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day03.avif"/><img src="./assets/worlds/day03.webp" alt="Day 3 Washed Clean" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 3</div><h3>Washed Clean</h3><p>Mountain Stream</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day07.avif"/><img src="./assets/worlds/day07.webp" alt="Day 7 Rooted" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 7</div><h3>Rooted</h3><p>Ancient Olive Tree</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day14.avif"/><img src="./assets/worlds/day14.webp" alt="Day 14 Strengthened" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 14</div><h3>Strengthened</h3><p>Highland Ridge Path</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day21.avif"/><img src="./assets/worlds/day21.webp" alt="Day 21 Wayfarer" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 21</div><h3>Wayfarer</h3><p>Arched Stone Bridge</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day30.avif"/><img src="./assets/worlds/day30.webp" alt="Day 30 Breakthrough" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 30</div><h3>Breakthrough</h3><p>Parting Storm &amp; Crescent</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day50.avif"/><img src="./assets/worlds/day50.webp" alt="Day 50 Ascent" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 50</div><h3>Ascent</h3><p>Summit Above Clouds</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day75.avif"/><img src="./assets/worlds/day75.webp" alt="Day 75 Anchored" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 75</div><h3>Anchored</h3><p>Sheltered Golden Cove</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day90.avif"/><img src="./assets/worlds/day90.webp" alt="Day 90 Unburdened" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 90</div><h3>Unburdened</h3><p>Sunlit Valley Archway</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day120.avif"/><img src="./assets/worlds/day120.webp" alt="Day 120 Heartlight" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 120</div><h3>Heartlight</h3><p>Twilight Brass Lantern</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day150.avif"/><img src="./assets/worlds/day150.webp" alt="Day 150 Tilawah" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 150</div><h3>Tilawah</h3><p>Dawn Courtyard</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day200.avif"/><img src="./assets/worlds/day200.webp" alt="Day 200 Witness" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 200</div><h3>Witness</h3><p>Aurora Lake Sanctuary</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day270.avif"/><img src="./assets/worlds/day270.webp" alt="Day 270 Beacon" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 270</div><h3>Beacon</h3><p>Dusk Ridge Lantern</p></article>
+        <article class="wcard"><picture><source type="image/avif" srcset="./assets/worlds/day365.avif"/><img src="./assets/worlds/day365.webp" alt="Day 365 Victorious" width="164" height="164" decoding="async"/></picture><div class="wcard-day">Day 365</div><h3>Victorious</h3><p>Qalbun Saleem Overlook</p></article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WHY WILLPOWER FAILS (BEFORE / AFTER) + 3 STEPS
+         =================================================================== -->
+    <section class="section-pad" aria-labelledby="whyH2">
+      <div class="inner">
+        <div class="band-head">
+          <h2 id="whyH2">Willpower fails at 2 AM. Systems don&rsquo;t.</h2>
+          <p>You didn&rsquo;t choose how the habit started, and shame never broke a single addiction. Replace white-knuckling with a spiritual &amp; technical shield.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="cmp-card before">
+            <span class="cmp-kicker">Fighting Alone</span>
+            <h3>The silent willpower cycle</h3>
+            <ul class="cmp-list">
+              <li><span class="cmp-ic">✕</span>Promising &ldquo;never again&rdquo; after a relapse, only to crash 4 days later</li>
+              <li><span class="cmp-ic">✕</span>Late-night stress, boredom, or loneliness with zero friction on your phone</li>
+              <li><span class="cmp-ic">✕</span>Feeling too ashamed to open the Qur&rsquo;an or pray Fajr with focus</li>
+              <li><span class="cmp-ic">✕</span>Carrying a secret battle alone with nobody you can safely tell</li>
+            </ul>
+          </div>
+
+          <div class="cmp-card after">
+            <span class="cmp-kicker">With CleanHeart</span>
+            <h3>Guarded heart, steady momentum</h3>
+            <ul class="cmp-list">
+              <li><span class="cmp-ic">✓</span>On-device Apple Screen Time blocks explicit sites before your thumb reaches them</li>
+              <li><span class="cmp-ic">✓</span>1-Tap SOS interrupts surges in 60 seconds with Physiological Sigh &amp; du&rsquo;a</li>
+              <li><span class="cmp-ic">✓</span>Daily Qur&rsquo;an, 30-second check-ins, and Relapse Risk tracking anchor every morning</li>
+              <li><span class="cmp-ic">✓</span>24/7 Heart AI &amp; anonymous brotherhood keep you grounded without shame</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Lock your Shield in 60s</h3>
+            <p>Take our 60-second Heart Check, create your private account, and toggle on Apple Screen Time protection in one tap.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Win the day early</h3>
+            <p>Spend 2 minutes on your morning check-in and Today&rsquo;s Qur&rsquo;an so your heart is anchored long before night hits.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Walk unburdened</h3>
+            <p>Defeat urges with 1-Tap SOS, unlock 14 milestone worlds, and build lasting peace in your Salah, focus, and dignity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PRIVACY & DIGNITY VAULT
+         =================================================================== -->
+    <section class="section-pad" id="privacy-vault" style="padding-top:24px;" aria-labelledby="vaultH2">
+      <div class="inner">
+        <div class="band-head">
+          <h2 id="vaultH2">Built for total privacy &amp; dignity</h2>
+          <p>Other apps claim privacy while running ad pixels and storing web logs. CleanHeart was architected from day one so your journey stays strictly between you and Allah.</p>
+        </div>
+
+        <div class="vault-grid">
+          <div class="vault-card">
+            <div class="vault-ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>100% On-Device Blocking</h3>
+            <p>Powered natively by Apple Family Controls &amp; ManagedSettings. CleanHeart literally cannot view or log websites you visit.</p>
+          </div>
+
+          <div class="vault-card">
+            <div class="vault-ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path d="m2 2 20 20"/></svg>
+            </div>
+            <h3>Zero Real Names</h3>
+            <p>Community profiles use auto-assigned anonymous handles (like <em>Brother 4821</em>). Screen Time data is never shared or visible to anyone.</p>
+          </div>
+
+          <div class="vault-card">
+            <div class="vault-ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <h3>Discreet Apple Billing</h3>
+            <p>All subscriptions bill privately through your Apple ID &mdash; never exposing sensitive details on bank statements. Cancel anytime in iOS Settings.</p>
+          </div>
+
+          <div class="vault-card">
+            <div class="vault-ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </div>
+            <h3>Zero Ads &middot; Instant Deletion</h3>
+            <p>We never sell data or run ad trackers on this site. Permanently erase your entire account in one tap inside the app or on <a href="./account.html" style="color:var(--coral-dark);font-weight:700;">cleanheart.app/account</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INSIDE THE ANONYMOUS BROTHERHOOD (1:1 Brainrot Draggable Marquee)
+         =================================================================== -->
+    <section class="proof" aria-labelledby="proofH2">
+      <div class="band-head" style="margin-bottom:0;">
+        <h2 id="proofH2">Inside the anonymous brotherhood</h2>
+        <p>Real encouragement, late-night victories, and sincere du&rsquo;as shared privately without ever exposing your name.</p>
+      </div>
+
+      <div class="marq" id="brotherMarq" aria-label="Brotherhood community highlights">
+        <div class="marq-track">
+          <article class="review">
+            <div class="rev-head">
+              <div class="rev-user"><span class="rev-av" style="background:#FEE2E2;color:#B91C1C;">B4</span><div><strong>Brother 4182</strong><span>🔥 14d streak</span></div></div>
+              <span class="rev-tag">Progress</span>
+            </div>
+            <p>&ldquo;First time crossing 14 days in two years. Leaving my phone outside the bedroom and praying Fajr on time changed everything.&rdquo;</p>
+            <div class="rev-foot"><span>♥ 84</span><span>🤲 62 Du&rsquo;as</span></div>
+          </article>
+
+          <article class="review">
+            <div class="rev-head">
+              <div class="rev-user"><span class="rev-av" style="background:#DBEAFE;color:#1D4ED8;">B7</span><div><strong>Brother 7731</strong><span>🔥 27d streak</span></div></div>
+              <span class="rev-tag" style="background:#FFF0F2;color:#C13A47;">Victory</span>
+            </div>
+            <p>&ldquo;Had a heavy urge after a stressful night at work. Opened SOS breathing, made fresh wudu, and went straight to sleep. Alhamdulillah woke up clean.&rdquo;</p>
+            <div class="rev-foot"><span>♥ 52</span><span>🤲 41 Du&rsquo;as</span></div>
+          </article>
+
+          <article class="review">
+            <div class="rev-head">
+              <div class="rev-user"><span class="rev-av" style="background:#DCFCE7;color:#15803D;">B9</span><div><strong>Brother 9045</strong><span>🔥 30d streak</span></div></div>
+              <span class="rev-tag">Breakthrough</span>
+            </div>
+            <p>&ldquo;Hit 30 days today Alhamdulillah! My mind feels clearer in Salah than it has in years. Don&rsquo;t give up on Day 1.&rdquo;</p>
+            <div class="rev-foot"><span>♥ 94</span><span>🤲 53 Du&rsquo;as</span></div>
+          </article>
+
+          <article class="review">
+            <div class="rev-head">
+              <div class="rev-user"><span class="rev-av" style="background:#FEF3C7;color:#B45309;">B2</span><div><strong>Brother 2910</strong><span>🔥 6d streak</span></div></div>
+              <span class="rev-tag" style="background:#F3E8FF;color:#7E22CE;">Prayer Request</span>
+            </div>
+            <p>&ldquo;Please keep me in your du&rsquo;a this week. Exams are stressing me out and that used to be my biggest trigger. Staying locked in with you all.&rdquo;</p>
+            <div class="rev-foot"><span>♥ 29</span><span>🤲 67 Du&rsquo;as</span></div>
+          </article>
+
+          <article class="review">
+            <div class="rev-head">
+              <div class="rev-user"><span class="rev-av" style="background:#F3E8FF;color:#6B21A8;">B6</span><div><strong>Brother 6314</strong><span>🔥 45d streak</span></div></div>
+              <span class="rev-tag">Progress</span>
+            </div>
+            <p>&ldquo;Grateful for this anonymous space. Daily check-ins and morning Qur&rsquo;an kept me grounded all month. Unlocked Ascent soon inshaAllah.&rdquo;</p>
+            <div class="rev-foot"><span>♥ 71</span><span>🤲 39 Du&rsquo;as</span></div>
+          </article>
+
+          <!-- Seamless Clone Set for Continuous Infinite Loop -->
+          <article class="review" aria-hidden="true">
+            <div class="rev-head">
+              <div class="rev-user"><span class="rev-av" style="background:#FEE2E2;color:#B91C1C;">B4</span><div><strong>Brother 4182</strong><span>🔥 14d streak</span></div></div>
+              <span class="rev-tag">Progress</span>
+            </div>
+            <p>&ldquo;First time crossing 14 days in two years. Leaving my phone outside the bedroom and praying Fajr on time changed everything.&rdquo;</p>
+            <div class="rev-foot"><span>♥ 84</span><span>🤲 62 Du&rsquo;as</span></div>
+          </article>
+
+          <article class="review" aria-hidden="true">
+            <div class="rev-head">
+              <div class="rev-user"><span class="rev-av" style="background:#DBEAFE;color:#1D4ED8;">B7</span><div><strong>Brother 7731</strong><span>🔥 27d streak</span></div></div>
+              <span class="rev-tag" style="background:#FFF0F2;color:#C13A47;">Victory</span>
+            </div>
+            <p>&ldquo;Had a heavy urge after a stressful night at work. Opened SOS breathing, made fresh wudu, and went straight to sleep. Alhamdulillah woke up clean.&rdquo;</p>
+            <div class="rev-foot"><span>♥ 52</span><span>🤲 41 Du&rsquo;as</span></div>
+          </article>
+
+          <article class="review" aria-hidden="true">
+            <div class="rev-head">
+              <div class="rev-user"><span class="rev-av" style="background:#DCFCE7;color:#15803D;">B9</span><div><strong>Brother 9045</strong><span>🔥 30d streak</span></div></div>
+              <span class="rev-tag">Breakthrough</span>
+            </div>
+            <p>&ldquo;Hit 30 days today Alhamdulillah! My mind feels clearer in Salah than it has in years. Don&rsquo;t give up on Day 1.&rdquo;</p>
+            <div class="rev-foot"><span>♥ 94</span><span>🤲 53 Du&rsquo;as</span></div>
+          </article>
+
+          <article class="review" aria-hidden="true">
+            <div class="rev-head">
+              <div class="rev-user"><span class="rev-av" style="background:#FEF3C7;color:#B45309;">B2</span><div><strong>Brother 2910</strong><span>🔥 6d streak</span></div></div>
+              <span class="rev-tag" style="background:#F3E8FF;color:#7E22CE;">Prayer Request</span>
+            </div>
+            <p>&ldquo;Please keep me in your du&rsquo;a this week. Exams are stressing me out and that used to be my biggest trigger. Staying locked in with you all.&rdquo;</p>
+            <div class="rev-foot"><span>♥ 29</span><span>🤲 67 Du&rsquo;as</span></div>
+          </article>
+
+          <article class="review" aria-hidden="true">
+            <div class="rev-head">
+              <div class="rev-user"><span class="rev-av" style="background:#F3E8FF;color:#6B21A8;">B6</span><div><strong>Brother 6314</strong><span>🔥 45d streak</span></div></div>
+              <span class="rev-tag">Progress</span>
+            </div>
+            <p>&ldquo;Grateful for this anonymous space. Daily check-ins and morning Qur&rsquo;an kept me grounded all month. Unlocked Ascent soon inshaAllah.&rdquo;</p>
+            <div class="rev-foot"><span>♥ 71</span><span>🤲 39 Du&rsquo;as</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TRANSPARENT APP STORE PRICING (Honest, Zero Bait-and-Switch)
+         =================================================================== -->
+    <section class="section-pad" id="pricing" style="padding-top:24px;" aria-labelledby="pricingH2">
+      <div class="inner">
+        <div class="band-head">
+          <h2 id="pricingH2">Simple, honest pricing</h2>
+          <p>No fake countdown timers. No hidden web markups. Every CleanHeart Pro plan unlocks the complete shield, Heart AI, Qur&rsquo;an, 14 worlds, and brotherhood.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan">
+            <div>
+              <h3>Weekly</h3>
+              <div class="plan-price">$4.99 <span>/ week</span></div>
+              <div class="plan-sub">Flexible week-to-week</div>
+              <ul>
+                <li>On-Device Apple Screen Time Shield</li>
+                <li>1-Tap 60s SOS Breathing &amp; Du&rsquo;as</li>
+                <li>24/7 Heart AI Companion</li>
+                <li>All 114 Surahs &amp; 14 Milestone Worlds</li>
+              </ul>
+            </div>
+            <a class="btn-pill" style="width:100%;border:1px solid var(--line);" href="./setup.html">Start setup &rarr;</a>
+          </article>
+
+          <article class="plan best">
+            <span class="plan-badge">BEST VALUE &middot; $0.14 / DAY</span>
+            <div>
+              <h3>Yearly</h3>
+              <div class="plan-price">$49.99 <span>/ year</span></div>
+              <div class="plan-sub">Just $4.17/month billed annually</div>
+              <ul>
+                <li>Everything in CleanHeart Pro</li>
+                <li>Full 365-Day Victorious World Journey</li>
+                <li>Anonymous Brotherhood &amp; Du&rsquo;as</li>
+                <li>Discreet Apple ID billing &middot; Cancel anytime</li>
+              </ul>
+            </div>
+            <a class="btn-coral" style="width:100%;" href="./setup.html">Take 60-sec Heart Check &rarr;</a>
+          </article>
+
+          <article class="plan">
+            <div>
+              <h3>Quarterly</h3>
+              <div class="plan-price">$29.99 <span>/ 3 months</span></div>
+              <div class="plan-sub">Built for the 90-day reset</div>
+              <ul>
+                <li>On-Device Apple Screen Time Shield</li>
+                <li>90-Day Unburdened Milestone Track</li>
+                <li>24/7 Heart AI &amp; Daily Check-ins</li>
+                <li>Cancel anytime in iOS Settings</li>
+              </ul>
+            </div>
+            <a class="btn-pill" style="width:100%;border:1px solid var(--line);" href="./setup.html">Start setup &rarr;</a>
+          </article>
+        </div>
+
+        <p class="pricing-note">Prices shown in USD; exact local pricing is displayed by Apple before you confirm in-app. Subscriptions auto-renew unless cancelled at least 24 hours before renewal in iOS Settings &rarr; Apple ID &rarr; Subscriptions.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ ACCORDION (Modern Web Guidance Native <details> Pattern)
+         =================================================================== -->
+    <section class="faq" id="faq" aria-labelledby="faqH2">
+      <div class="inner">
+        <div class="band-head" style="margin-bottom:36px;">
+          <h2 id="faqH2">Questions</h2>
+          <p>Straight answers about privacy, Screen Time blocking, subscriptions, and your account.</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>How does CleanHeart actually block explicit websites?</summary>
+            <div class="faq-ans">On iPhone, CleanHeart uses Apple&rsquo;s native <strong>Screen Time (Family Controls &amp; ManagedSettings)</strong> framework to filter explicit adult websites at the system level across Safari and private browsing tabs &mdash; without requiring a sketchy VPN.</div>
+          </details>
+
+          <details>
+            <summary>Can CleanHeart see my browsing history or personal chats?</summary>
+            <div class="faq-ans"><strong>Never.</strong> Apple&rsquo;s on-device Screen Time filter runs 100% locally on your iPhone, so CleanHeart literally cannot read or log any websites you visit. We run zero ads, zero ad trackers, and never sell your data. Read our full <a href="./privacy.html">Privacy Policy</a>.</div>
+          </details>
+
+          <details>
+            <summary>Will anyone know I use CleanHeart? What shows on my bank statement?</summary>
+            <div class="faq-ans">In the community, you are automatically given an anonymous handle (like <em>Brother 4821</em>) with zero real names and zero Screen Time visibility. Subscriptions are billed discreetly through your <strong>Apple App Store</strong> account, so sensitive details never appear on bank statements.</div>
+          </details>
+
+          <details>
+            <summary>How much does CleanHeart cost, and can I cancel anytime?</summary>
+            <div class="faq-ans">CleanHeart Pro offers transparent App Store plans: <strong>$4.99/week</strong>, <strong>$29.99/3 months</strong>, or <strong>$49.99/year</strong> ($0.14/day). You see the exact local price before confirming, and you can cancel anytime in one minute via iOS Settings &rarr; Apple ID &rarr; Subscriptions.</div>
+          </details>
+
+          <details>
+            <summary>What happens if I slip up or relapse? Do I lose my progress?</summary>
+            <div class="faq-ans">Zero shame. Recovery is a return to Allah (<em>tawbah</em>), not perfection. CleanHeart&rsquo;s 1-Tap SOS and 24/7 Heart AI help you log what triggered the moment, reset your streak cleanly, keep your reflections, and come back stronger.</div>
+          </details>
+
+          <details>
+            <summary>Can I create my account here on cleanheart.app and log in on iPhone?</summary>
+            <div class="faq-ans">Yes! Take our <a href="./setup.html">60-second Heart Check</a> or go directly to <a href="./account.html">Sign In / Account Setup</a> to create your CleanHeart account with email and password. Then sign into the CleanHeart iPhone app with that exact email to sync immediately.</div>
+          </details>
+
+          <details>
+            <summary>Is CleanHeart only for men, or can any Muslim use it?</summary>
+            <div class="faq-ans">CleanHeart is built for Muslims seeking spiritual renewal and freedom from temptation. Your streak tracker, 1-Tap SOS, Daily Qur&rsquo;an, Heart AI, and on-device Content Blocker are completely private and tailored to your personal journey.</div>
+          </details>
+
+          <details>
+            <summary>Is there an Android version?</summary>
+            <div class="faq-ans">CleanHeart launches on <strong>iPhone (iOS)</strong> first to deliver native Apple Screen Time protection. You can still create your account via the <a href="./setup.html">60-second setup</a> so we can notify you the day Android drops.</div>
+          </details>
+
+          <details>
+            <summary>How do I permanently delete my account and cloud data?</summary>
+            <div class="faq-ans">You can permanently erase your CleanHeart account and all synced data instantly inside the app (<strong>Profile &rarr; Delete Account</strong>) or directly from the web at <a href="./account.html">cleanheart.app/account</a>. You can also email <a href="mailto:cleanheartapp@gmail.com">cleanheartapp@gmail.com</a> anytime.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       PANORAMIC ILLUSTRATED MEADOW CTA & FOOTER (1:1 Brainrot Finale)
+       =================================================================== -->
+  <footer class="final">
+    <div class="hero-clouds" aria-hidden="true">
+      <svg class="cloud c1" viewBox="0 0 220 90" fill="#fff"><path d="M40 76h136a24 24 0 0 0 4-47.6A38 38 0 0 0 107 14a32 32 0 0 0-56 18.5A22 22 0 0 0 40 76Z"/></svg>
+      <svg class="cloud c2" viewBox="0 0 220 90" fill="#fff"><path d="M40 76h136a24 24 0 0 0 4-47.6A38 38 0 0 0 107 14a32 32 0 0 0-56 18.5A22 22 0 0 0 40 76Z"/></svg>
+    </div>
+
+    <div class="final-head">
+      <h2>Your heart will thank you</h2>
+      <p class="final-sub">Start Day 1 today &mdash; guarded, calm, and completely private.</p>
+      <div class="hero-ctas">
+        <a class="btn-store" href="https://apps.apple.com/app/id6799870323" target="_blank" rel="noopener noreferrer">
+          <svg width="24" height="28" viewBox="0 0 24 29" fill="currentColor" aria-hidden="true">
+            <path d="M19.66 15.23c-.03-3.16 2.58-4.69 2.7-4.76-1.48-2.16-3.77-2.45-4.58-2.48-1.93-.2-3.8 1.15-4.78 1.15-.99 0-2.51-1.13-4.14-1.1-2.12.03-4.08 1.24-5.17 3.15-2.22 3.85-.57 9.54 1.58 12.66 1.06 1.53 2.31 3.24 3.96 3.18 1.6-.07 2.2-1.03 4.13-1.03 1.92 0 2.47 1.03 4.15.99 1.72-.03 2.8-1.55 3.84-3.09 1.23-1.78 1.73-3.51 1.75-3.6-.04-.02-3.41-1.31-3.44-5.07ZM16.53 5.95c.87-1.06 1.46-2.52 1.3-3.99-1.26.05-2.8.84-3.7 1.89-.8.93-1.51 2.42-1.32 3.85 1.41.11 2.85-.71 3.72-1.75Z"/>
+          </svg>
+          <span>
+            <span class="st-small">Download on the</span>
+            <span class="st-big">App Store</span>
+          </span>
+        </a>
+        <a class="btn-coral" href="./setup.html">Take 60-sec Heart Check &rarr;</a>
+      </div>
+    </div>
+
+    <div class="final-scene" aria-hidden="true">
+      <svg class="final-hill-svg" viewBox="0 0 1440 310" preserveAspectRatio="none">
+        <path d="M0 160 Q360 72 720 124 T1440 116 L1440 310 L0 310 Z" fill="#8CD792" opacity="0.5"/>
+        <path d="M0 165 Q720 68 1440 165 L1440 310 L0 310 Z" fill="#71C678"/>
+        <path d="M0 225 Q720 158 1440 225 L1440 310 L0 310 Z" fill="#4A9F51"/>
+        <g fill="#FDE047"><circle cx="140" cy="215" r="7"/><circle cx="1295" cy="210" r="7"/><circle cx="490" cy="250" r="5"/></g>
+      </svg>
+      <div class="final-mascots">
+        <img class="fm fm-1" src="./assets/mascots/mascot-bike.svg" alt="" width="175" height="141" loading="lazy" />
+        <img class="fm fm-2" src="./assets/mascots/mascot-celebration.svg" alt="" width="215" height="173" loading="lazy" />
+        <img class="fm fm-3" src="./assets/mascots/mascot-waving.svg" alt="" width="180" height="145" loading="lazy" />
+        <img class="fm fm-4" src="./assets/mascots/mascot-clipboard.svg" alt="" width="165" height="133" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="foot">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="./setup.html">Heart Check Quiz</a>
+        <a href="./account.html">Sign In &amp; Account</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; EULA</a>
+        <a href="./support.html">Support</a>
+        <a href="./account.html#delete">Delete Account</a>
+      </nav>
+      <div class="foot-wordmark" aria-hidden="true">CLEANHEART</div>
+      <div class="foot-copy">&copy; 2026 CleanHeart &middot; Built for dignity &amp; peace &middot; <a href="mailto:cleanheartapp@gmail.com">cleanheartapp@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       NATIVE <dialog> INTERACTIVE 60s SOS RESCUE MODAL
+       =================================================================== -->
+  <dialog id="sos-dialog" aria-labelledby="sosDlgTitle">
+    <div class="dlg-body">
+      <div class="dlg-top">
+        <span class="dlg-tag">1-Tap SOS Rescue Preview</span>
+        <button type="button" class="dlg-close" commandfor="sos-dialog" command="close" data-close-sos aria-label="Close SOS preview">&times;</button>
+      </div>
+      <h2 id="sosDlgTitle" style="font-size:1.35rem;font-weight:900;letter-spacing:-0.02em;">Breathe with your Heart</h2>
+      <div class="dlg-orb inhale" id="dlgOrb" aria-hidden="true">
+        <svg width="96" height="96" viewBox="0 0 120 120">
+          <path d="M60 32 C54 20 42 16 32 16 C18 16 10 29 10 47 C10 73 34 92 60 105 C86 92 110 73 110 47 C110 29 102 16 88 16 C78 16 66 20 60 32 Z" fill="#FD5D6A" stroke="#B8172F" stroke-width="4"/>
+          <ellipse cx="32" cy="34" rx="8" ry="5" fill="#fff" opacity="0.85" transform="rotate(-24 32 34)"/>
+          <path d="M36 55 Q43 60 50 55" fill="none" stroke="#2D1214" stroke-width="4" stroke-linecap="round"/>
+          <path d="M70 55 Q77 60 84 55" fill="none" stroke="#2D1214" stroke-width="4" stroke-linecap="round"/>
+          <path d="M53 69 Q60 75 67 69" fill="none" stroke="#2D1214" stroke-width="3.6" stroke-linecap="round"/>
         </svg>
-        <div><span class="streak-pill">100% Private &bull; Built for Muslims</span></div>
       </div>
-    </section>
+      <div class="dlg-phase" id="dlgPhase">Inhale deeply</div>
+      <div class="dlg-sub" id="dlgSub">Double inhale through your nose &middot; 4 seconds</div>
+      <div class="dlg-dua">
+        <div class="ar" lang="ar" dir="rtl">اللَّهُمَّ طَهِّرْ قَلْبِي وَحَصِّنْ فَرْجِي</div>
+        <div class="tr">&ldquo;O Allah, purify my heart and guard my chastity.&rdquo;</div>
+      </div>
+      <a class="btn-coral" style="width:100%;" href="./setup.html">Get full SOS inside CleanHeart &rarr;</a>
+    </div>
+  </dialog>
 
-    <section class="grid">
-      <div class="feat">
-        <h3>1-Tap SOS Rescue</h3>
-        <p>Calm late-night urges in seconds with guided breathing protocols, grounding steps, and protection du'as.</p>
+  <!-- ===================================================================
+       MOBILE STICKY BOTTOM CTA BAR
+       =================================================================== -->
+  <div class="mob-bar" id="mobBar" aria-label="Quick download">
+    <div class="mob-bar-l">
+      <img src="./assets/ui/icon.webp" alt="" width="38" height="38" />
+      <div>
+        <strong>CleanHeart</strong>
+        <span>On-device shield &middot; 100% private</span>
       </div>
-      <div class="feat">
-        <h3>Daily Qur'an &amp; Heart AI</h3>
-        <p>Read crisp Uthmani script, listen to all 114 surahs, and talk privately 24/7 with your faith-aligned companion.</p>
-      </div>
-      <div class="feat">
-        <h3>On-Device Privacy</h3>
-        <p>Optional iOS Screen Time filtering stays 100% on your device. Never sold, zero ads, instant account deletion.</p>
-      </div>
-    </section>
-
-    <footer>
-      &copy; 2026 CleanHeart &middot; Support: <a href="mailto:cleanheartapp@gmail.com">cleanheartapp@gmail.com</a>
-    </footer>
+    </div>
+    <a class="mob-bar-cta" href="./setup.html">Start free &rarr;</a>
   </div>
+
+  <!-- ===================================================================
+       ULTRA-LIGHTWEIGHT VANILLA JS ENGINE (Zero frameworks, GPU-first)
+       =================================================================== -->
+  <script type="module">
+    // Conditional invokers fallback only when native commandfor is unsupported
+    const hasNativeInvoker = 'commandForElement' in HTMLButtonElement.prototype;
+    const sosDialog = document.getElementById('sos-dialog');
+    if (!hasNativeInvoker && sosDialog) {
+      document.querySelectorAll('[data-open-sos]').forEach((btn) => {
+        btn.addEventListener('click', () => sosDialog.showModal());
+      });
+      document.querySelectorAll('[data-close-sos]').forEach((btn) => {
+        btn.addEventListener('click', () => sosDialog.close());
+      });
+    }
+    if (sosDialog) {
+      sosDialog.addEventListener('click', (e) => {
+        if (e.target === sosDialog) sosDialog.close();
+      });
+    }
+
+    // 1. Live Hero Countdown Clock & Interactive Streak Protection Button
+    let secsLeft = 14 * 3600 + 22 * 60 + 8;
+    const clockEl = document.getElementById('heroClock');
+    if (clockEl) {
+      setInterval(() => {
+        if (document.hidden) return;
+        secsLeft = secsLeft > 0 ? secsLeft - 1 : 86399;
+        const h = String(Math.floor(secsLeft / 3600)).padStart(2, '0');
+        const m = String(Math.floor((secsLeft % 3600) / 60)).padStart(2, '0');
+        const s = String(secsLeft % 60).padStart(2, '0');
+        clockEl.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    }
+
+    const protectBtn = document.getElementById('protectStreakBtn');
+    const heroNum = document.getElementById('heroStreakNum');
+    const heroFlame = document.getElementById('heroFlameNum');
+    const heroProg = document.getElementById('heroProgFill');
+    const heroPctLabel = document.getElementById('heroPctLabel');
+    const heroMascot = document.getElementById('heroMascot');
+    const heroNoteText = document.getElementById('heroNoteText');
+    let heroStreak = 14;
+
+    protectBtn?.addEventListener('click', () => {
+      heroStreak += 1;
+      heroNum.textContent = String(heroStreak);
+      heroFlame.textContent = String(heroStreak);
+      const pct = Math.min(100, Math.round((heroStreak / 30) * 100));
+      heroProg.style.width = `${pct}%`;
+      heroPctLabel.textContent = `${pct}% to 30 days`;
+      heroMascot.classList.add('pop');
+      setTimeout(() => heroMascot.classList.remove('pop'), 380);
+      protectBtn.classList.add('done');
+      protectBtn.textContent = '✓ Streak protected · Alhamdulillah';
+      heroNoteText.textContent = `Urge defeated. Day ${heroStreak} is still yours — keep guarding your heart.`;
+    });
+
+    // 2. Sticky 3-Act Scroll Story Engine (Compositor-optimized + Reduced Motion safe)
+    const storySec = document.getElementById('story');
+    const skyDim = document.getElementById('skyDim');
+    const skyDawn = document.getElementById('skyDawn');
+    const hillsRot = document.getElementById('hillsRot');
+    const storyH2 = document.getElementById('storyH2');
+    const storySub = document.getElementById('storySub');
+    const storyPct = document.getElementById('storyPct');
+    const storyBar = document.getElementById('storyBar');
+    const mWave = document.getElementById('mWave');
+    const mSad = document.getElementById('mSad');
+    const mWin = document.getElementById('mWin');
+    const nfs = Array.from(document.querySelectorAll('#swarm .nf'));
+    const stBars = Array.from(document.querySelectorAll('.st-bar'));
+    const stAvg = document.getElementById('stAvg');
+    const stDelta = document.getElementById('stDelta');
+    const stArrow = document.getElementById('stArrow');
+    const stDtx = document.getElementById('stDtx');
+    const stAvgLine = document.getElementById('stAvgLine');
+    const phasePills = Array.from(document.querySelectorAll('.story-pill'));
+
+    const healthyHeights = [72, 78, 82, 76, 86, 84, 92];
+    const loopHeights = [54, 44, 38, 28, 22, 18, 16];
+    const healedHeights = [64, 72, 78, 84, 88, 92, 96];
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function renderStory(p) {
+      // p in [0, 1]
+      // Act 1: 0 -> 0.45 drops 100% -> 0%; Act 2 valley: 0.45 -> 0.58 stays ~0%; Act 3: 0.58 -> 0.94 climbs 0% -> 100%
+      let purity;
+      if (p < 0.44) {
+        purity = 1 - clamp01((p - 0.06) / 0.36);
+      } else if (p < 0.58) {
+        purity = 0;
+      } else {
+        purity = clamp01((p - 0.58) / 0.32);
+      }
+
+      const rot = 1 - purity;
+      const healed = clamp01((p - 0.72) / 0.2);
+
+      skyDim.style.opacity = rot.toFixed(3);
+      hillsRot.style.opacity = rot.toFixed(3);
+      skyDawn.style.opacity = healed.toFixed(3);
+
+      const pctInt = Math.round(purity * 100);
+      storyPct.textContent = `${pctInt}%`;
+      storyBar.style.transform = `scaleX(${Math.max(0.03, purity).toFixed(3)})`;
+      storyBar.style.backgroundColor = purity > 0.6 ? '#2FCB6B' : purity > 0.25 ? '#F5A63B' : '#EF4444';
+
+      // Swap headlines & mascots cleanly
+      let phaseIdx = 0;
+      if (p < 0.26) {
+        phaseIdx = 0;
+        storyH2.textContent = 'This is your heart';
+        storySub.textContent = 'Now watch what one late-night relapse loop does to it.';
+        mWave.classList.add('active'); mSad.classList.remove('active'); mWin.classList.remove('active');
+      } else if (p < 0.72) {
+        phaseIdx = 1;
+        storyH2.textContent = 'This is your heart caught in the loop';
+        storySub.textContent = '2:14 AM scrolls, heavy brain fog, and silent shame.';
+        mWave.classList.remove('active'); mSad.classList.add('active'); mWin.classList.remove('active');
+      } else {
+        phaseIdx = 2;
+        storyH2.textContent = 'This is your heart with CleanHeart';
+        storySub.textContent = 'Guarded by Screen Time, Qur’an, and 60-second SOS.';
+        mWave.classList.remove('active'); mSad.classList.remove('active'); mWin.classList.add('active');
+      }
+      phasePills.forEach((b, i) => b.classList.toggle('active', i === phaseIdx));
+
+      // Pop notifications sequentially during the valley
+      const swarmStrength = p >= 0.24 && p <= 0.72 ? clamp01(1 - Math.abs(p - 0.5) / 0.24) : 0;
+      nfs.forEach((el, i) => {
+        const threshold = 0.14 + i * 0.11;
+        el.classList.toggle('on', swarmStrength >= threshold);
+      });
+
+      // Update left Clarity Widget
+      const isSecondHalf = p >= 0.55;
+      stBars.forEach((bar, i) => {
+        const h = isSecondHalf
+          ? lerp(loopHeights[i], healedHeights[i], purity)
+          : lerp(loopHeights[i], healthyHeights[i], purity);
+        bar.style.setProperty('--h', `${Math.round(h)}%`);
+      });
+      stAvgLine.style.bottom = `${Math.round(lerp(24, 72, purity))}%`;
+      stAvgLine.style.borderColor = purity < 0.35 ? '#EF4444' : '#34C759';
+
+      if (purity < 0.35) {
+        stAvg.textContent = `${Math.round(lerp(18, 42, purity / 0.35))}% Foggy`;
+        stDelta.classList.add('bad');
+        stArrow.style.transform = 'rotate(180deg)';
+        stDtx.textContent = 'High relapse risk · drained energy';
+      } else if (isSecondHalf) {
+        stAvg.textContent = `${Math.round(lerp(56, 96, (purity - 0.35) / 0.65))}% Clear`;
+        stDelta.classList.remove('bad');
+        stArrow.style.transform = 'rotate(0deg)';
+        stDtx.textContent = '↓ 84% urges · 30-day streak calm';
+      } else {
+        stAvg.textContent = `${Math.round(lerp(52, 94, (purity - 0.35) / 0.65))}% Clear`;
+        stDelta.classList.remove('bad');
+        stArrow.style.transform = 'rotate(0deg)';
+        stDtx.textContent = 'Steady focus & calm in Salah';
+      }
+    }
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let storyTicking = false;
+    function onScrollStory() {
+      if (prefersReduced || !storySec) return;
+      const rect = storySec.getBoundingClientRect();
+      const scrollable = storySec.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const p = clamp01(-rect.top / scrollable);
+      renderStory(p);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!storyTicking) {
+        storyTicking = true;
+        requestAnimationFrame(() => {
+          onScrollStory();
+          // Also toggle mobile sticky bar once past hero
+          const mobBar = document.getElementById('mobBar');
+          if (mobBar) mobBar.classList.toggle('show', window.scrollY > 560);
+          storyTicking = false;
+        });
+      }
+    }, { passive: true });
+    renderStory(0);
+
+    phasePills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = parseFloat(btn.dataset.storyJump || '0');
+        if (prefersReduced || !storySec) {
+          renderStory(target);
+          return;
+        }
+        const scrollable = storySec.offsetHeight - window.innerHeight;
+        const top = storySec.offsetTop + target * scrollable;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+
+    // 3. Interactive Feature Phone Micro-Interactions
+    // Phone 1: Mini SOS Breath text sync + Ameen tap
+    const miniCue = document.getElementById('miniBreathCue');
+    const miniSub = document.getElementById('miniBreathSub');
+    const dlgOrb = document.getElementById('dlgOrb');
+    const dlgPhase = document.getElementById('dlgPhase');
+    const dlgSub = document.getElementById('dlgSub');
+    let breathInhale = true;
+    setInterval(() => {
+      if (document.hidden) return;
+      breathInhale = !breathInhale;
+      if (miniCue && miniSub) {
+        miniCue.textContent = breathInhale ? 'Inhale' : 'Exhale';
+        miniSub.textContent = breathInhale ? 'Double breath in · 4s' : 'Long, steady breath out · 6s';
+      }
+      if (dlgOrb && dlgPhase && dlgSub && sosDialog?.open) {
+        dlgOrb.classList.toggle('inhale', breathInhale);
+        dlgOrb.classList.toggle('exhale', !breathInhale);
+        dlgPhase.textContent = breathInhale ? 'Inhale deeply' : 'Exhale slowly';
+        dlgSub.textContent = breathInhale ? 'Double inhale through your nose · 4 seconds' : 'Release tension slowly through your mouth · 6 seconds';
+      }
+    }, 4000);
+
+    const miniAmeen = document.getElementById('miniAmeenBtn');
+    miniAmeen?.addEventListener('click', () => {
+      miniAmeen.textContent = '✓ Ameen · Heart Calmer';
+      setTimeout(() => { miniAmeen.textContent = '✓ Ameen'; }, 2400);
+    });
+
+    // Phone 2: Interactive Screen Time Toggle
+    const blkBtn = document.getElementById('blkSwitchBtn');
+    const blkBadge = document.getElementById('blkStatusBadge');
+    const blkHead = document.getElementById('blkHeading');
+    const blkSub = document.getElementById('blkSwitchSub');
+    const blkSvg = document.getElementById('blkShieldSvg');
+    const blkCtaLabel = document.getElementById('blkCtaLabel');
+    blkBtn?.addEventListener('click', () => {
+      const next = blkBtn.getAttribute('aria-pressed') !== 'true';
+      blkBtn.setAttribute('aria-pressed', String(next));
+      blkBadge.textContent = next ? '✓ Protection Active' : 'Paused (Preview)';
+      blkBadge.style.color = next ? '#15803D' : '#B45309';
+      blkHead.textContent = next ? 'All explicit websites are now blocked.' : 'Turn your shield on in 1 tap.';
+      blkSub.textContent = next ? 'Apple Screen Time · ON' : 'Apple Screen Time · OFF';
+      blkSub.style.color = next ? '#16A34A' : '#6B7280';
+      if (blkCtaLabel) blkCtaLabel.textContent = next ? 'Protected at System Level' : 'Tap Toggle to Re-Enable Shield';
+      blkSvg.style.transform = next ? 'scale(1.06)' : 'scale(0.92)';
+      blkSvg.style.filter = next ? 'drop-shadow(0 12px 24px rgba(34,197,94,0.34))' : 'grayscale(1) opacity(0.5)';
+      setTimeout(() => { blkSvg.style.transform = 'scale(1)'; }, 260);
+    });
+
+    // Phone 5: Interactive Day/Night Milestone Worlds Switcher
+    const WORLDS = {
+      day01: {
+        day: 1, greeting: 'Good morning', bg: 'scenery-olive',
+        tier: 'Chapter I · Dawn', title: 'First Dawn', sub: 'Sunlit Dawn Ridge',
+        art: './assets/worlds/day01.webp',
+        verse: '“Actions are judged according to intentions.”'
+      },
+      day07: {
+        day: 7, greeting: 'Good morning', bg: 'scenery-olive',
+        tier: 'Chapter I · Dawn', title: 'Rooted', sub: 'Ancient Olive Tree',
+        art: './assets/worlds/day07.webp',
+        verse: '“A good word is like a good tree whose root is firmly fixed.” (14:24)'
+      },
+      day30: {
+        day: 30, greeting: 'Good evening', bg: 'scenery-lantern',
+        tier: 'Chapter II · Resolve', title: 'Breakthrough', sub: 'Parting Storm & Crescent',
+        art: './assets/worlds/day30.webp',
+        verse: '“Whoever is mindful of Allah, He will make for them a way out.” (65:2)'
+      },
+      day90: {
+        day: 90, greeting: 'Good morning', bg: 'scenery-olive',
+        tier: 'Chapter III · Sanctuary', title: 'Unburdened', sub: 'Sunlit Valley Archway',
+        art: './assets/worlds/day90.webp',
+        verse: '“And We removed from you your burden which weighed upon your back.” (94:2–3)'
+      },
+      day365: {
+        day: 365, greeting: 'Good evening', bg: 'scenery-lantern',
+        tier: 'Chapter IV · Illumination', title: 'Victorious', sub: 'Qalbun Saleem Overlook',
+        art: './assets/worlds/day365.webp',
+        verse: '“One complete year walking in freedom and a sound heart (Qalbun Saleem).”'
+      },
+    };
+    const wPills = document.querySelectorAll('.w-pill');
+    wPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const w = WORLDS[btn.dataset.world];
+        if (!w) return;
+        wPills.forEach((p) => p.classList.toggle('active', p === btn));
+        document.getElementById('wDayNum').textContent = String(w.day);
+        document.getElementById('wGreeting').textContent = w.greeting;
+        document.getElementById('wTier').textContent = w.tier;
+        document.getElementById('wTitle').textContent = w.title;
+        document.getElementById('wSub').textContent = w.sub;
+        document.getElementById('wVerse').textContent = w.verse;
+        const artEl = document.getElementById('wArtImg');
+        artEl.src = w.art;
+        artEl.alt = `${w.title} milestone artwork`;
+        document.getElementById('worldBgAvif').srcset = `./assets/ui/${w.bg}.avif`;
+        document.getElementById('worldBgImg').src = `./assets/ui/${w.bg}.webp`;
+      });
+    });
+
+    // Phone 6: Interactive Brotherhood Du'a Buttons
+    document.querySelectorAll('.dua-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const base = Number(btn.dataset.dua || '0');
+        const sent = btn.classList.toggle('sent');
+        btn.querySelector('span').textContent = String(sent ? base + 1 : base);
+      });
+    });
+
+    // 4. Draggable + Hover-Pausing + Offscreen-Pausing Infinite Marquee
+    const marq = document.getElementById('brotherMarq');
+    if (marq && !prefersReduced) {
+      let paused = false;
+      let visible = false;
+      let isDown = false;
+      let startX = 0;
+      let startLeft = 0;
+
+      const io = new IntersectionObserver((entries) => {
+        visible = entries[0]?.isIntersecting || false;
+      }, { threshold: 0.05 });
+      io.observe(marq);
+
+      marq.addEventListener('mouseenter', () => { paused = true; });
+      marq.addEventListener('mouseleave', () => { paused = false; isDown = false; marq.classList.remove('drag'); });
+      marq.addEventListener('pointerdown', (e) => {
+        isDown = true; paused = true; startX = e.pageX; startLeft = marq.scrollLeft;
+        marq.classList.add('drag');
+      });
+      window.addEventListener('pointerup', () => {
+        if (!isDown) return;
+        isDown = false; paused = false; marq.classList.remove('drag');
+      });
+      marq.addEventListener('pointermove', (e) => {
+        if (!isDown) return;
+        marq.scrollLeft = startLeft - (e.pageX - startX);
+      });
+
+      function tickMarq() {
+        if (visible && !paused && !document.hidden) {
+          marq.scrollLeft += 0.65;
+          const half = marq.scrollWidth / 2;
+          if (marq.scrollLeft >= half) marq.scrollLeft -= half;
+        }
+        requestAnimationFrame(tickMarq);
+      }
+      requestAnimationFrame(tickMarq);
+    }
+
+    // 5. Register lightweight Service Worker for instant repeat visits
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 18 600 576" width="600" height="576">
+  <defs>
+    <clipPath id="bike-mouth-clip">
+      <path d="M 283 206 C 304 209, 328 213, 348 216 C 352 217, 353 221, 352 226 C 348 252, 331 266, 310 264 C 289 262, 279 243, 281 213 C 281 208, 282 206, 283 206 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- 1. Floor Mat / Base Platform -->
+  <g id="floor-mat">
+    <rect x="218" y="556" width="362" height="20" rx="9" ry="9" fill="#CDC3B7" stroke="#5A534A" stroke-width="2" />
+    <!-- Rubber leveling feet -->
+    <rect x="248" y="549" width="48" height="16" rx="6" ry="6" fill="#3F3B3C" />
+    <rect x="503" y="549" width="48" height="16" rx="6" ry="6" fill="#3F3B3C" />
+    <!-- Pink horizontal base rail -->
+    <rect x="238" y="537" width="324" height="16" rx="8" ry="8" fill="#E28A8E" stroke="#4A3F3D" stroke-width="2" />
+  </g>
+
+  <!-- 2. Seat Post, Saddle & Front Handlebar Stem (behind shroud & mascot) -->
+  <g id="bike-frame-posts">
+    <!-- Seat post -->
+    <path d="M 271 348 L 294 420 L 316 420 L 296 348 Z" fill="#42403A" stroke="#2D2B27" stroke-width="2" stroke-linejoin="round" />
+    <!-- Saddle grey base + pink cushion -->
+    <rect x="246" y="332" width="76" height="20" rx="9" ry="9" fill="#887B79" stroke="#4A3F3D" stroke-width="2" />
+    <path d="M 255 325 L 313 325 A 9 9 0 0 1 322 334 L 322 339 L 246 339 L 246 334 A 9 9 0 0 1 255 325 Z" fill="#EE878E" stroke="#4A3F3D" stroke-width="2" />
+
+    <!-- Curved Front Handlebar Post -->
+    <path d="M 552 256 C 572 315, 572 378, 544 446" fill="none" stroke="#42403A" stroke-width="24" stroke-linecap="round" />
+    <!-- Pink Collar at base of front post -->
+    <path d="M 522 432 C 538 432, 554 442, 556 458 L 514 452 Z" fill="#E6878E" stroke="#4A3F3D" stroke-width="2" stroke-linejoin="round" />
+  </g>
+
+  <!-- 3. Background (Right) Pedaling Leg & Foot (behind chain guard shroud, in front of seat post) -->
+  <g id="leg-back">
+    <path d="M 322.0 313.7 Q 436.8 351.0 337.3 432.4" fill="none" stroke="#351C18" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+      <animate attributeName="d" dur="0.95s" repeatCount="indefinite" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1" values="M 322.0 313.7 Q 436.8 351.0 337.3 432.4;M 322.0 314.2 Q 438.3 353.6 333.0 430.6;M 322.0 314.9 Q 440.7 355.3 329.3 427.7;M 322.0 315.6 Q 443.8 355.9 326.4 424.0;M 322.0 316.3 Q 447.5 355.4 324.6 419.7;M 322.0 317.0 Q 451.5 353.5 324.0 415.0;M 322.0 317.6 Q 455.5 349.8 324.6 410.3;M 322.0 318.2 Q 459.2 344.2 326.4 406.0;M 322.0 318.6 Q 462.3 336.9 329.3 402.3;M 322.0 318.8 Q 464.3 328.4 333.0 399.4;M 322.0 318.8 Q 465.1 319.5 337.3 397.6;M 322.0 318.6 Q 464.7 311.6 342.0 397.0;M 322.0 318.3 Q 463.3 305.6 346.7 397.6;M 322.0 317.8 Q 461.4 302.3 351.0 399.4;M 322.0 317.1 Q 459.2 301.8 354.7 402.3;M 322.0 316.4 Q 456.8 303.9 357.6 406.0;M 322.0 315.7 Q 454.2 307.9 359.4 410.3;M 322.0 315.0 Q 451.3 313.4 360.0 415.0;M 322.0 314.4 Q 448.2 319.6 359.4 419.7;M 322.0 313.8 Q 444.9 326.1 357.6 424.0;M 322.0 313.4 Q 441.8 332.5 354.7 427.7;M 322.0 313.2 Q 439.1 338.3 351.0 430.6;M 322.0 313.2 Q 437.3 343.3 346.7 432.4;M 322.0 313.4 Q 436.5 347.6 342.0 433.0;M 322.0 313.7 Q 436.8 351.0 337.3 432.4" />
+    </path>
+    <path d="M 333.3 433.4 L 367.3 435.4" fill="none" stroke="#351C18" stroke-width="24" stroke-linecap="round">
+      <animate attributeName="d" dur="0.95s" repeatCount="indefinite" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1" values="M 333.3 433.4 L 367.3 435.4;M 329.0 431.6 L 363.0 433.6;M 325.3 428.7 L 359.3 430.7;M 322.4 425.0 L 356.4 427.0;M 320.6 420.7 L 354.6 422.7;M 320.0 416.0 L 354.0 418.0;M 320.6 411.3 L 354.6 413.3;M 322.4 407.0 L 356.4 409.0;M 325.3 403.3 L 359.3 405.3;M 329.0 400.4 L 363.0 402.4;M 333.3 398.6 L 367.3 400.6;M 338.0 398.0 L 372.0 400.0;M 342.7 398.6 L 376.7 400.6;M 347.0 400.4 L 381.0 402.4;M 350.7 403.3 L 384.7 405.3;M 353.6 407.0 L 387.6 409.0;M 355.4 411.3 L 389.4 413.3;M 356.0 416.0 L 390.0 418.0;M 355.4 420.7 L 389.4 422.7;M 353.6 425.0 L 387.6 427.0;M 350.7 428.7 L 384.7 430.7;M 347.0 431.6 L 381.0 433.6;M 342.7 433.4 L 376.7 435.4;M 338.0 434.0 L 372.0 436.0;M 333.3 433.4 L 367.3 435.4" />
+    </path>
+  </g>
+
+  <!-- 4. Grey Chain Guard / Shroud & Flywheel -->
+  <g id="bike-shroud">
+    <path d="M 293 402 L 518 444 A 46.5 46.5 0 0 1 510 537 L 293 537 A 67.5 67.5 0 0 1 293 402 Z" fill="#7E7E7E" stroke="#4A4846" stroke-width="2.5" stroke-linejoin="round" />
+
+    <!-- Large Left Flywheel (centered at 308, 482) -->
+    <g id="flywheel">
+      <circle cx="308" cy="482" r="54" fill="#F6E9DC" />
+      <circle cx="308" cy="482" r="43" fill="#E28A88" />
+      <circle cx="308" cy="482" r="16.5" fill="#F6E9DC" />
+      <circle cx="308" cy="482" r="7.5" fill="#E28A88" />
+    </g>
+
+    <!-- Three Cream Vent Stripes -->
+    <line x1="372" y1="491" x2="405" y2="491" stroke="#F6E9DC" stroke-width="8" stroke-linecap="round" />
+    <line x1="366" y1="507" x2="399" y2="507" stroke="#F6E9DC" stroke-width="8" stroke-linecap="round" />
+    <line x1="358" y1="523" x2="391" y2="523" stroke="#F6E9DC" stroke-width="8" stroke-linecap="round" />
+
+    <!-- Small Right Pulley Accent (centered at 511, 497) -->
+    <circle cx="511" cy="497" r="18" fill="#F6E9DC" />
+    <circle cx="511" cy="497" r="9.5" fill="#E28A88" />
+  </g>
+
+  <!-- 5. Upper Body + Arms + Handlebars -->
+  <g id="body-bounce" transform="translate(0, 0)">
+    <animateTransform attributeName="transform" type="translate" dur="0.95s" repeatCount="indefinite" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1" values="0 -2.27;0 -1.76;0 -1.14;0 -0.44;0 0.29;0 1;0 1.65;0 2.18;0 2.56;0 2.77;0 2.78;0 2.61;0 2.27;0 1.76;0 1.14;0 0.44;0 -0.29;0 -1;0 -1.65;0 -2.18;0 -2.56;0 -2.77;0 -2.78;0 -2.61;0 -2.27" />
+    <g id="body-tilt" transform="rotate(0, 305, 318)">
+      <animateTransform attributeName="transform" type="rotate" dur="0.95s" repeatCount="indefinite" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1" values="1.02 305 318;1.23 305 318;1.36 305 318;1.4 305 318;1.34 305 318;1.19 305 318;0.96 305 318;0.66 305 318;0.32 305 318;-0.04 305 318;-0.4 305 318;-0.74 305 318;-1.02 305 318;-1.23 305 318;-1.36 305 318;-1.4 305 318;-1.34 305 318;-1.19 305 318;-0.96 305 318;-0.66 305 318;-0.32 305 318;0.04 305 318;0.4 305 318;0.74 305 318;1.02 305 318" />
+
+      <!-- Right Arm Extending to Handlebar (behind heart rim & handlebar bar) -->
+      <g id="arm-right" transform="rotate(0, 442, 212)">
+        <animateTransform attributeName="transform" type="rotate" dur="0.95s" repeatCount="indefinite" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1" values="1.29 442 212;1.01 442 212;0.65 442 212;0.25 442 212;-0.17 442 212;-0.57 442 212;-0.94 442 212;-1.24 442 212;-1.46 442 212;-1.58 442 212;-1.59 442 212;-1.49 442 212;-1.29 442 212;-1.01 442 212;-0.65 442 212;-0.25 442 212;0.17 442 212;0.57 442 212;0.94 442 212;1.24 442 212;1.46 442 212;1.58 442 212;1.59 442 212;1.49 442 212;1.29 442 212" />
+        <path d="M 435 212 L 560 212" fill="none" stroke="#3B231E" stroke-width="26" stroke-linecap="round" />
+      </g>
+
+      <!-- Handlebar Assembly & Right Fist -->
+      <g id="handlebars">
+        <!-- Pink collar under handlebar -->
+        <path d="M 526 254 L 558 236 C 566 244, 566 256, 556 263 L 538 271 C 530 269, 525 262, 526 254 Z" fill="#F28990" stroke="#4A3F3D" stroke-width="2" stroke-linejoin="round" />
+        <!-- Upper grey handlebar tube -->
+        <line x1="518" y1="248" x2="598" y2="188" stroke="#858381" stroke-width="22" stroke-linecap="round" />
+        <!-- Lower dark grip bar -->
+        <line x1="478" y1="265" x2="522" y2="248" stroke="#3F3D38" stroke-width="22" stroke-linecap="round" />
+        <!-- Right Fist gripping the handlebar -->
+        <circle cx="570" cy="211" r="25" fill="#3B231E" />
+      </g>
+
+      <!-- Heart 3D Rim & Outer Outline -->
+      <g id="heart-rim">
+        <path d="M 312 83 C 288 47, 250 33, 212 33 C 158 33, 124 82, 124 152 C 124 236, 206 298, 305 332 C 396 294, 466 228, 466 146 C 466 78, 430 33, 378 33 C 344 33, 326 52, 312 83 Z" fill="#B82937" stroke="#3B1D1B" stroke-width="3" stroke-linejoin="round" />
+      </g>
+
+      <!-- Heart Coral Front Face -->
+      <g id="heart-face">
+        <path d="M 315 88 C 292 52, 256 37, 220 37 C 174 37, 146 84, 146 152 C 146 234, 222 294, 312 330 C 398 292, 464 228, 464 146 C 464 80, 430 37, 378 37 C 346 37, 328 56, 315 88 Z" fill="#FE5D66" />
+      </g>
+
+      <!-- Specular Highlights on Both Heart Lobes -->
+      <g id="highlights">
+        <ellipse cx="211" cy="91" rx="30" ry="22" fill="#FCF0E1" transform="rotate(-32, 211, 91)" />
+        <circle cx="182" cy="130" r="8.5" fill="#FCF0E1" />
+        <ellipse cx="404" cy="70" rx="22" ry="14" fill="#FCF0E1" transform="rotate(32, 404, 70)" />
+      </g>
+
+      <!-- Cute Cheek Blush Lines -->
+      <g id="cheeks" opacity="0.88">
+        <line x1="211" y1="211" x2="221" y2="199" stroke="#FFAAB0" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="223" y1="212" x2="233" y2="200" stroke="#FFAAB0" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="235" y1="213" x2="245" y2="201" stroke="#FFAAB0" stroke-width="3.5" stroke-linecap="round" />
+
+        <line x1="388" y1="201" x2="398" y2="189" stroke="#FFAAB0" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="400" y1="202" x2="410" y2="190" stroke="#FFAAB0" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="412" y1="203" x2="422" y2="191" stroke="#FFAAB0" stroke-width="3.5" stroke-linecap="round" />
+      </g>
+
+      <!-- Eyes -->
+      <g id="eyes">
+        <g id="eye-left">
+          <ellipse cx="263" cy="168" rx="16" ry="28" fill="#3B0D10" transform="rotate(-4, 263, 168)" />
+          <ellipse cx="266" cy="155" rx="5.2" ry="7.5" fill="#FCF0E1" transform="rotate(-15, 266, 155)" />
+        </g>
+        <g id="eye-right">
+          <ellipse cx="367" cy="161" rx="16" ry="28" fill="#3B0D10" transform="rotate(-4, 367, 161)" />
+          <ellipse cx="370" cy="148" rx="5.2" ry="7.5" fill="#FCF0E1" transform="rotate(-15, 370, 148)" />
+        </g>
+      </g>
+
+      <!-- Happy Open Mouth with Tongue -->
+      <g id="mouth">
+        <path d="M 283 206 C 304 209, 328 213, 348 216 C 352 217, 353 221, 352 226 C 348 252, 331 266, 310 264 C 289 262, 279 243, 281 213 C 281 208, 282 206, 283 206 Z" fill="#3B0C0F" />
+        <ellipse cx="312" cy="256" rx="28" ry="16" fill="#C43540" clip-path="url(#bike-mouth-clip)" />
+      </g>
+
+      <!-- Left Raised Arm & Fist (waving/pumping in front of left rim) -->
+      <g id="arm-left" transform="rotate(0, 148, 204)">
+        <animateTransform attributeName="transform" type="rotate" dur="0.95s" repeatCount="indefinite" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1" values="-7.69 148 204;-8.87 148 204;-9.45 148 204;-9.38 148 204;-8.68 148 204;-7.38 148 204;-5.58 148 204;-3.4 148 204;-0.99 148 204;1.49 148 204;3.86 148 204;5.98 148 204;7.69 148 204;8.87 148 204;9.45 148 204;9.38 148 204;8.68 148 204;7.38 148 204;5.58 148 204;3.4 148 204;0.99 148 204;-1.49 148 204;-3.86 148 204;-5.98 148 204;-7.69 148 204" />
+        <path d="M 148 204 C 92 204, 56 172, 60 112" fill="none" stroke="#3B231E" stroke-width="26" stroke-linecap="round" />
+        <circle cx="63" cy="104" r="27" fill="#3B231E" />
+      </g>
+
+    </g>
+  </g>
+
+  <!-- 6. Foreground (Left) Pedaling Leg, Foot, Pedal & Crank Arm -->
+  <g id="leg-front-assembly">
+    <!-- Foreground Leg (Hip -> Knee -> Ankle) -->
+    <path d="M 282.0 315.7 Q 421.5 326.2 315.6 428.5" fill="none" stroke="#3B231E" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+      <animate attributeName="d" dur="0.95s" repeatCount="indefinite" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1" values="M 282.0 315.7 Q 421.5 326.2 315.6 428.5;M 282.0 316.2 Q 416.9 322.7 326.5 433.0;M 282.0 316.9 Q 409.6 326.0 335.8 440.2;M 282.0 317.6 Q 399.5 335.3 343.0 449.5;M 282.0 318.3 Q 385.1 349.5 347.5 460.4;M 282.0 319.0 Q 363.8 367.5 349.0 472.0;M 282.0 319.6 Q 355.3 370.5 347.5 483.6;M 282.0 320.2 Q 351.7 370.3 343.0 494.5;M 282.0 320.6 Q 348.2 371.2 335.8 503.8;M 282.0 320.8 Q 344.8 372.9 326.5 511.0;M 282.0 320.8 Q 341.4 375.4 315.6 515.5;M 282.0 320.6 Q 338.1 378.6 304.0 517.0;M 282.0 320.3 Q 334.6 382.5 292.4 515.5;M 282.0 319.8 Q 331.1 387.0 281.5 511.0;M 282.0 319.1 Q 327.4 391.9 272.2 503.8;M 282.0 318.4 Q 323.9 397.1 265.0 494.5;M 282.0 317.7 Q 326.2 401.4 260.5 483.6;M 282.0 317.0 Q 350.7 399.6 259.0 472.0;M 282.0 316.4 Q 370.1 395.7 260.5 460.4;M 282.0 315.8 Q 386.7 389.1 265.0 449.5;M 282.0 315.4 Q 401.0 379.1 272.2 440.2;M 282.0 315.2 Q 412.4 365.7 281.5 433.0;M 282.0 315.2 Q 419.9 350.4 292.4 428.5;M 282.0 315.4 Q 422.8 336.2 304.0 427.0;M 282.0 315.7 Q 421.5 326.2 315.6 428.5" />
+    </path>
+    <!-- Foreground Foot -->
+    <path d="M 311.6 429.5 L 349.6 433.1" fill="none" stroke="#3B231E" stroke-width="25" stroke-linecap="round">
+      <animate attributeName="d" dur="0.95s" repeatCount="indefinite" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1" values="M 311.6 429.5 L 349.6 433.1;M 322.5 434.0 L 360.5 438.1;M 331.8 441.2 L 369.8 445.7;M 339.0 450.5 L 377.0 455.3;M 343.5 461.4 L 381.5 466.4;M 345.0 473.0 L 383.0 478.1;M 343.5 484.6 L 381.5 489.7;M 339.0 495.5 L 377.0 500.3;M 331.8 504.8 L 369.8 509.3;M 322.5 512.0 L 360.5 516.0;M 311.6 516.5 L 349.6 520.0;M 300.0 518.0 L 338.0 521.0;M 288.4 516.5 L 326.4 518.9;M 277.5 512.0 L 315.5 513.9;M 268.2 504.8 L 306.2 506.3;M 261.0 495.5 L 299.0 496.7;M 256.5 484.6 L 294.5 485.6;M 255.0 473.0 L 293.0 473.9;M 256.5 461.4 L 294.5 462.3;M 261.0 450.5 L 299.0 451.7;M 268.2 441.2 L 306.2 442.7;M 277.5 434.0 L 315.5 436.0;M 288.4 429.5 L 326.4 432.0;M 300.0 428.0 L 338.0 431.0;M 311.6 429.5 L 349.6 433.1" />
+    </path>
+    <!-- Crank Arm (Hub -> Pedal) -->
+    <path d="M 308.0 482.0 L 319.6 438.5" fill="none" stroke="#3F3B37" stroke-width="11" stroke-linecap="round">
+      <animate attributeName="d" dur="0.95s" repeatCount="indefinite" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1" values="M 308.0 482.0 L 319.6 438.5;M 308.0 482.0 L 330.5 443.0;M 308.0 482.0 L 339.8 450.2;M 308.0 482.0 L 347.0 459.5;M 308.0 482.0 L 351.5 470.4;M 308.0 482.0 L 353.0 482.0;M 308.0 482.0 L 351.5 493.6;M 308.0 482.0 L 347.0 504.5;M 308.0 482.0 L 339.8 513.8;M 308.0 482.0 L 330.5 521.0;M 308.0 482.0 L 319.6 525.5;M 308.0 482.0 L 308.0 527.0;M 308.0 482.0 L 296.4 525.5;M 308.0 482.0 L 285.5 521.0;M 308.0 482.0 L 276.2 513.8;M 308.0 482.0 L 269.0 504.5;M 308.0 482.0 L 264.5 493.6;M 308.0 482.0 L 263.0 482.0;M 308.0 482.0 L 264.5 470.4;M 308.0 482.0 L 269.0 459.5;M 308.0 482.0 L 276.2 450.2;M 308.0 482.0 L 285.5 443.0;M 308.0 482.0 L 296.4 438.5;M 308.0 482.0 L 308.0 437.0;M 308.0 482.0 L 319.6 438.5" />
+    </path>
+    <!-- Center Crank Bolt Cap -->
+    <circle cx="308" cy="482" r="6.5" fill="#3F3B37" />
+    <!-- Foreground Pedal Platform -->
+    <path d="M 301.6 441.5 L 341.6 444.9" fill="none" stroke="#4A453F" stroke-width="12" stroke-linecap="round">
+      <animate attributeName="d" dur="0.95s" repeatCount="indefinite" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1" values="M 301.6 441.5 L 341.6 444.9;M 312.5 446.0 L 352.5 449.8;M 321.8 453.2 L 361.8 457.2;M 329.0 462.5 L 369.0 466.8;M 333.5 473.4 L 373.5 477.8;M 335.0 485.0 L 375.0 489.5;M 333.5 496.6 L 373.5 501.1;M 329.0 507.5 L 369.0 511.8;M 321.8 516.8 L 361.8 520.9;M 312.5 524.0 L 352.5 527.7;M 301.6 528.5 L 341.6 531.9;M 290.0 530.0 L 330.0 533.0;M 278.4 528.5 L 318.4 531.1;M 267.5 524.0 L 307.5 526.2;M 258.2 516.8 L 298.2 518.8;M 251.0 507.5 L 291.0 509.2;M 246.5 496.6 L 286.5 498.2;M 245.0 485.0 L 285.0 486.5;M 246.5 473.4 L 286.5 474.9;M 251.0 462.5 L 291.0 464.2;M 258.2 453.2 L 298.2 455.1;M 267.5 446.0 L 307.5 448.3;M 278.4 441.5 L 318.4 444.1;M 290.0 440.0 L 330.0 443.0;M 301.6 441.5 L 341.6 444.9" />
+    </path>
+  </g>
+</svg>

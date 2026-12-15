@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="416 190 820 660" width="820" height="660">
+  <defs>
+    <radialGradient id="grad-shadow-penumbra" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#220610" stop-opacity="0.32" />
+      <stop offset="60%" stop-color="#220610" stop-opacity="0.13" />
+      <stop offset="100%" stop-color="#220610" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="grad-shadow-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#220610" stop-opacity="0.48" />
+      <stop offset="65%" stop-color="#220610" stop-opacity="0.19" />
+      <stop offset="100%" stop-color="#220610" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="grad-shadow-contact" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#220610" stop-opacity="0.45" />
+      <stop offset="70%" stop-color="#220610" stop-opacity="0.17" />
+      <stop offset="100%" stop-color="#220610" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- 1. Ground Shadow -->
+  <g transform="translate(836, 790)">
+    <g id="shadow" transform="scale(0.97, 0.96)" opacity="0.90">
+      <animateTransform
+        attributeName="transform"
+        type="scale"
+        dur="2.8s"
+        repeatCount="indefinite"
+        calcMode="spline"
+        keyTimes="0;0.28;0.50;0.76;1"
+        values="0.97 0.96;1.035 1.025;0.99 0.98;1.055 1.04;0.97 0.96"
+        keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+      />
+      <animate
+        attributeName="opacity"
+        dur="2.8s"
+        repeatCount="indefinite"
+        calcMode="spline"
+        keyTimes="0;0.28;0.50;0.76;1"
+        values="0.90;0.98;0.93;1.0;0.90"
+        keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+      />
+      <g transform="translate(-836, -790)">
+        <ellipse cx="836" cy="790" rx="245" ry="22" fill="url(#grad-shadow-penumbra)" />
+        <ellipse cx="836" cy="790" rx="146" ry="11.5" fill="url(#grad-shadow-core)" />
+        <ellipse cx="760" cy="788" rx="62" ry="7" fill="url(#grad-shadow-contact)" />
+        <ellipse cx="896" cy="788" rx="62" ry="7" fill="url(#grad-shadow-contact)" />
+      </g>
+    </g>
+  </g>
+
+  <!-- 2. Legs & Planted Boots -->
+  <g id="legs">
+    <path
+      d="M 786 588 Q 786 677 786 766"
+      fill="none"
+      stroke="#3B1D1B"
+      stroke-width="28"
+      stroke-linecap="round"
+    >
+      <animate
+        attributeName="d"
+        dur="2.8s"
+        repeatCount="indefinite"
+        calcMode="spline"
+        keyTimes="0;0.28;0.50;0.76;1"
+        values="
+          M 786 588 Q 786 677 786 766;
+          M 781 602 Q 765 682 786 766;
+          M 785 593 Q 778 678 786 766;
+          M 780 605 Q 761 683 786 766;
+          M 786 588 Q 786 677 786 766"
+        keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+      />
+    </path>
+    <rect x="720" y="760" width="80" height="27" rx="13.5" ry="13.5" fill="#3B1D1B" />
+
+    <path
+      d="M 870 588 Q 870 677 870 766"
+      fill="none"
+      stroke="#3B1D1B"
+      stroke-width="28"
+      stroke-linecap="round"
+    >
+      <animate
+        attributeName="d"
+        dur="2.8s"
+        repeatCount="indefinite"
+        calcMode="spline"
+        keyTimes="0;0.28;0.50;0.76;1"
+        values="
+          M 870 588 Q 870 677 870 766;
+          M 875 602 Q 891 682 870 766;
+          M 871 593 Q 878 678 870 766;
+          M 876 605 Q 895 683 870 766;
+          M 870 588 Q 870 677 870 766"
+        keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+      />
+    </path>
+    <rect x="856" y="760" width="80" height="27" rx="13.5" ry="13.5" fill="#3B1D1B" />
+  </g>
+
+  <!-- 3. Upper Body Hierarchy -->
+  <g id="body-slump-translate" transform="translate(0, 0)">
+    <animateTransform
+      attributeName="transform"
+      type="translate"
+      dur="2.8s"
+      repeatCount="indefinite"
+      calcMode="spline"
+      keyTimes="0;0.28;0.50;0.76;1"
+      values="0 0;0 18;0 6;0 23;0 0"
+      keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+    />
+    <g transform="translate(828, 608)">
+      <g id="body-slump-scale" transform="scale(1, 1)">
+        <animateTransform
+          attributeName="transform"
+          type="scale"
+          dur="2.8s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0;0.28;0.50;0.76;1"
+          values="1 1;1.020 0.942;1.006 0.982;1.026 0.930;1 1"
+          keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+        />
+        <g transform="translate(-828, -608)">
+
+          <!-- Left Arm & Mitten Hand -->
+          <g id="arm-left-drop" transform="translate(0, 0)">
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              dur="2.8s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0;0.28;0.50;0.76;1"
+              values="0 0;0 5.5;0 2;0 7;0 0"
+              keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+            />
+            <g id="arm-left-swing" transform="rotate(0, 658, 466)">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                dur="2.8s"
+                repeatCount="indefinite"
+                calcMode="spline"
+                keyTimes="0;0.28;0.50;0.76;1"
+                values="0 658 466;-4.8 658 466;-1.8 658 466;-5.8 658 466;0 658 466"
+                keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+              />
+              <circle cx="658" cy="466" r="13.5" fill="#3B1D1B" />
+              <path d="M 658 466 Q 638 532 622 602" fill="none" stroke="#3B1D1B" stroke-width="27" stroke-linecap="round" />
+              <path d="M 610 595 C 590 603, 580 626, 580 652 C 580 674, 591 686, 605 686 C 619 686, 628 672, 628 648 C 632 656, 639 660, 645 656 C 652 652, 652 634, 644 618 C 638 605, 626 594, 610 595 Z" fill="#3B1D1B" />
+            </g>
+          </g>
+
+          <!-- Right Arm & Mitten Hand -->
+          <g id="arm-right-drop" transform="translate(0, 0)">
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              dur="2.8s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0;0.28;0.50;0.76;1"
+              values="0 0;0 5.5;0 2;0 7;0 0"
+              keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+            />
+            <g id="arm-right-swing" transform="rotate(0, 998, 466)">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                dur="2.8s"
+                repeatCount="indefinite"
+                calcMode="spline"
+                keyTimes="0;0.28;0.50;0.76;1"
+                values="0 998 466;4.8 998 466;1.8 998 466;5.8 998 466;0 998 466"
+                keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+              />
+              <circle cx="998" cy="466" r="13.5" fill="#3B1D1B" />
+              <path d="M 998 466 Q 1018 532 1034 602" fill="none" stroke="#3B1D1B" stroke-width="27" stroke-linecap="round" />
+              <path d="M 1046 595 C 1066 603, 1076 626, 1076 652 C 1076 674, 1065 686, 1051 686 C 1037 686, 1028 672, 1028 648 C 1024 656, 1017 660, 1011 656 C 1004 652, 1004 634, 1012 618 C 1018 605, 1030 594, 1046 595 Z" fill="#3B1D1B" />
+            </g>
+          </g>
+
+          <!-- Heart Outer Crimson Rim -->
+          <g id="heart-rim">
+            <path
+              d="M 828 274 C 802 230, 764 211, 720 211 C 654 211, 612 268, 612 355 C 612 460, 712 542, 828 602 C 948 542, 1043 462, 1043 352 C 1043 268, 1001 211, 936 211 C 892 211, 854 230, 828 274 Z"
+              fill="#B8172F"
+              stroke="#B8172F"
+              stroke-width="5"
+              stroke-linejoin="round"
+            />
+          </g>
+
+          <!-- Heart Coral Red Face -->
+          <g id="heart-face">
+            <path
+              d="M 826 286 C 800 242, 762 223, 718 223 C 654 223, 612 278, 612 358 C 612 468, 708 548, 828 608 C 948 548, 1041 468, 1041 358 C 1041 278, 998 223, 934 223 C 890 223, 852 242, 826 286 Z"
+              fill="#FD5462"
+              stroke="#B8172F"
+              stroke-width="4.5"
+              stroke-linejoin="round"
+            />
+          </g>
+
+          <!-- Gloss Highlights -->
+          <g id="highlights-nod" transform="translate(0, 0)" opacity="0.96">
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              dur="2.8s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0;0.28;0.50;0.76;1"
+              values="0 0;0 5;0 1.8;0 6.5;0 0"
+              keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+            />
+            <ellipse cx="700" cy="292" rx="31" ry="25" fill="#FFFFFF" transform="rotate(-20 700 292)" />
+            <circle cx="658" cy="334" r="11" fill="#FFFFFF" />
+            <ellipse cx="875" cy="288" rx="16" ry="13" fill="#FFFFFF" transform="rotate(-20 875 288)" />
+          </g>
+
+          <!-- 4. 3D Forward Head-Tilt Face Group -->
+          <g id="face-nod" transform="translate(0, 0)">
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              dur="2.8s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0;0.28;0.50;0.76;1"
+              values="0 0;0 11;0 4;0 14;0 0"
+              keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+            />
+
+            <!-- Cheeks Blush -->
+            <g id="cheeks" opacity="0.88">
+              <path d="M 684 446 L 698 432" fill="none" stroke="#FFE3E6" stroke-width="4" stroke-linecap="round" />
+              <path d="M 699 447 L 713 433" fill="none" stroke="#FFE3E6" stroke-width="4" stroke-linecap="round" />
+              <path d="M 714 448 L 728 434" fill="none" stroke="#FFE3E6" stroke-width="4" stroke-linecap="round" />
+              <path d="M 926 448 L 940 434" fill="none" stroke="#FFE3E6" stroke-width="4" stroke-linecap="round" />
+              <path d="M 941 449 L 955 435" fill="none" stroke="#FFE3E6" stroke-width="4" stroke-linecap="round" />
+              <path d="M 956 450 L 970 436" fill="none" stroke="#FFE3E6" stroke-width="4" stroke-linecap="round" />
+            </g>
+
+            <!-- Left Eye (One Uninterrupted Smooth Blink) -->
+            <g transform="translate(751, 399)">
+              <g id="eye-left-scale" transform="scale(1, 1)">
+                <animateTransform
+                  attributeName="transform"
+                  type="scale"
+                  dur="2.8s"
+                  repeatCount="indefinite"
+                  calcMode="spline"
+                  keyTimes="0;0.60;0.73;0.78;0.90;1"
+                  values="1 1;1 1;1.14 0.08;1.14 0.08;1 1;1 1"
+                  keySplines="0.45 0 0.55 1;0.4 0 0.2 1;0.45 0 0.55 1;0.2 0 0.4 1;0.45 0 0.55 1"
+                />
+                <g transform="translate(-751, -399)">
+                  <ellipse cx="751" cy="399" rx="21.5" ry="37.5" fill="#1B0605" />
+                  <ellipse cx="745" cy="381" rx="7.5" ry="10.5" fill="#FFFFFF" transform="rotate(-18 745 381)">
+                    <animate
+                      attributeName="opacity"
+                      dur="2.8s"
+                      repeatCount="indefinite"
+                      keyTimes="0;0.69;0.72;0.79;0.82;1"
+                      values="1;1;0;0;1;1"
+                    />
+                  </ellipse>
+                </g>
+              </g>
+            </g>
+
+            <!-- Right Eye (One Uninterrupted Smooth Blink) -->
+            <g transform="translate(905, 401)">
+              <g id="eye-right-scale" transform="scale(1, 1)">
+                <animateTransform
+                  attributeName="transform"
+                  type="scale"
+                  dur="2.8s"
+                  repeatCount="indefinite"
+                  calcMode="spline"
+                  keyTimes="0;0.60;0.73;0.78;0.90;1"
+                  values="1 1;1 1;1.14 0.08;1.14 0.08;1 1;1 1"
+                  keySplines="0.45 0 0.55 1;0.4 0 0.2 1;0.45 0 0.55 1;0.2 0 0.4 1;0.45 0 0.55 1"
+                />
+                <g transform="translate(-905, -401)">
+                  <ellipse cx="905" cy="401" rx="21.5" ry="37.5" fill="#1B0605" />
+                  <ellipse cx="899" cy="383" rx="7.5" ry="10.5" fill="#FFFFFF" transform="rotate(-18 899 383)">
+                    <animate
+                      attributeName="opacity"
+                      dur="2.8s"
+                      repeatCount="indefinite"
+                      keyTimes="0;0.69;0.72;0.79;0.82;1"
+                      values="1;1;0;0;1;1"
+                    />
+                  </ellipse>
+                </g>
+              </g>
+            </g>
+
+            <!-- Sad Downturned Frown Mouth -->
+            <g id="mouth">
+              <path
+                d="M 796 485 Q 828 453 860 485"
+                fill="none"
+                stroke="#1B0605"
+                stroke-width="13"
+                stroke-linecap="round"
+              />
+            </g>
+
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
