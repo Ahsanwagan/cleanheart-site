@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'cleanheart-v2';
+const CACHE_VERSION = 'cleanheart-v3';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 
