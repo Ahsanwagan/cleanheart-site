@@ -251,6 +251,41 @@ export async function signOutWeb() {
   clearSession();
 }
 
+export async function saveLaunchLead(email, platform = 'ios') {
+  const cleanEmail = email.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    return { ok: false, error: 'Please enter a valid email address.' };
+  }
+  try {
+    // 1. Obtain anonymous authenticated session (matches CleanHeart mobile app RLS policy)
+    const anon = await requestJson('/auth/v1/signup', {
+      method: 'POST',
+      body: {},
+    });
+    if (!anon.ok || !anon.data?.access_token || !anon.data?.user?.id) {
+      return { ok: false, fallback: true };
+    }
+    const token = anon.data.access_token;
+    const uid = anon.data.user.id;
+    const lead = await requestJson('/rest/v1/email_leads?on_conflict=user_id', {
+      method: 'POST',
+      token,
+      prefer: 'resolution=merge-duplicates,return=minimal',
+      body: {
+        user_id: uid,
+        email: cleanEmail,
+        source: `web_launch_${platform}`,
+        opt_in: true,
+        updated_at: new Date().toISOString(),
+      },
+    });
+    if (!lead.ok) return { ok: false, fallback: true };
+    return { ok: true };
+  } catch {
+    return { ok: false, fallback: true };
+  }
+}
+
 export async function deleteAccountPermanently() {
   const s = await getActiveSession();
   if (!s?.access_token) {
